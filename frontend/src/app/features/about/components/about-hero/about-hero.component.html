@@ -29,32 +29,25 @@
           </p>
         </div>
 
-        <div class="flex flex-col gap-6">
-          <div class="h-px w-full bg-stroke"></div>
+        <div class="flex justify-between border-t border-stroke pt-6">
+          <div class="flex gap-3">
+            <a
+              tuiButton
+              routerLink="/catalog"
+              iconEnd="/assets/icons/arrow-small-right.svg"
+              appearance="brand"
+              class="brand-icon-shift"
+              >Смотреть активные лоты</a
+            >
 
-          <div class="flex justify-between">
-            <div class="flex gap-3">
-              <a
-                tuiButton
-                routerLink="/catalog"
-                iconEnd="/assets/icons/arrow-small-right.svg"
-                appearance="brand"
-                class="brand-icon-shift"
-                >Смотреть активные лоты</a
-              >
+            <a tuiButton [routerLink]="[]" appearance="brand-secondary" fragment="locations"
+              >Площадки осмотра (3)</a
+            >
+          </div>
 
-              <a tuiButton [routerLink]="[]" appearance="brand-secondary" fragment="locations"
-                >Площадки осмотра (3)</a
-              >
-            </div>
-
-            <div class="flex items-center justify-center gap-1 text-xs text-text/70">
-              <tui-icon
-                icon="/assets/icons/shield-check.svg"
-                class="text-xs text-accent"
-              ></tui-icon>
-              Расчеты через ЕРИП / 3D-Secure
-            </div>
+          <div class="flex items-center justify-center gap-1 text-xs text-text/70">
+            <tui-icon icon="/assets/icons/shield-check.svg" class="text-xs text-accent"></tui-icon>
+            Расчеты через ЕРИП / 3D-Secure
           </div>
         </div>
       </div>
@@ -90,9 +83,9 @@
         </div>
 
         <div
-          class="flex flex-1 flex-col justify-center gap-3 border-y border-stroke bg-blocks px-10 py-3"
+          class="flex flex-1 flex-col justify-center gap-3 border-y border-stroke bg-blocks px-6 py-3"
         >
-          <div class="flex justify-between">
+          <div class="grid grid-cols-3 divide-x divide-stroke">
             <div class="text-center">
               <div class="text-xs text-text/70">Выкуп на торгах</div>
 
@@ -103,8 +96,6 @@
               ></app-currency>
             </div>
 
-            <div class="min-h-full w-px bg-stroke"></div>
-
             <div class="text-center">
               <div class="text-xs text-text/70">PDR-ремонт</div>
 
@@ -113,8 +104,6 @@
                 <app-currency [value]="currentLot.repairCostByn" color="upcoming"></app-currency>
               </div>
             </div>
-
-            <div class="min-h-full w-px bg-stroke"></div>
 
             <div class="text-center">
               <div class="text-xs text-text/70">Рынок в РБ</div>
@@ -192,18 +181,16 @@
   </section>
 
   <section
-    class="flex w-full justify-between gap-6 rounded-[2rem] bg-blocks px-6 outline outline-1 outline-stroke"
+    class="w-full rounded-[2rem] bg-blocks outline outline-1 outline-stroke grid grid-cols-4 divide-x divide-stroke"
   >
-    <div class="flex flex-1 flex-col gap-2 py-6">
+    <div class="flex flex-col gap-2 p-6">
       <div class="text-2xl font-semibold">
         3 <span class="text-base text-text/70">терминала</span>
       </div>
       <div class="max-w-56 text-xs text-text/70">Собственные стоянки в Минске, Гродно и Бресте</div>
     </div>
 
-    <div class="min-h-full w-px bg-stroke"></div>
-
-    <div class="flex flex-1 flex-col gap-2 py-6">
+    <div class="flex flex-col gap-2 p-6">
       <div class="text-2xl font-semibold">
         450<span class="text-accent">+</span>
         <span class="text-base text-text/70"> машиномест</span>
@@ -211,9 +198,7 @@
       <div class="max-w-56 text-xs text-text/70">Охраняемых машиномест с доступом для осмотра</div>
     </div>
 
-    <div class="min-h-full w-px bg-stroke"></div>
-
-    <div class="flex flex-1 flex-col gap-2 py-6">
+    <div class="flex flex-col gap-2 p-6">
       <div class="text-2xl font-semibold">
         0 <span class="font-byn text-accent">BYN </span>
         <span class="text-base text-text/70">комиссия</span>
@@ -223,9 +208,7 @@
       </div>
     </div>
 
-    <div class="min-h-full w-px bg-stroke"></div>
-
-    <div class="flex flex-1 flex-col gap-2 py-6">
+    <div class="flex flex-col gap-2 p-6">
       <div class="text-2xl font-semibold">
         <span class="text-accent">+</span>5 <span class="text-base text-text/70">минут</span>
       </div>

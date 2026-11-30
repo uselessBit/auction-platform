@@ -1,5 +1,5 @@
 <article class="flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke">
-  <div class="flex">
+  <div class="flex gap-1">
     <div class="flex flex-1 flex-col gap-1">
       <h2 class="text-base font-semibold opacity-50">{{ timerConfig().title }}</h2>
       <h1 class="text-5xl font-bold">
@@ -39,19 +39,16 @@
   </div>
 
   @if (lot().status === 'upcoming') {
-    <div class="min-h-px bg-stroke"></div>
-
     <app-lot-auction-rules
       [bidStepByn]="lot().bidStepByn"
       [startPriceByn]="lot().startPriceByn"
       [color]="lot().status"
+      class="block border-t border-stroke pt-2"
     />
   }
 
   @if (hasLeader()) {
-    <div class="min-h-px bg-stroke"></div>
-
-    <div class="flex flex-1 flex-col gap-2">
+    <div class="flex flex-1 flex-col gap-2 border-t border-stroke pt-2">
       <h2 class="text-base font-semibold">
         {{ lot().status === 'active' ? 'Текущий лидер торгов' : 'Победитель торгов' }}
       </h2>
