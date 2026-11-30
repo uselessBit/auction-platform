@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TuiButton } from '@taiga-ui/core';
 import { AuthModalService } from '../../core/services/auth-modal.service';
 import { AuthService } from '../../core/services/auth.service';
+import { PILL_TABS } from '../../shared/components/pill-tabs/pill-tabs.component';
 
 interface NavItem {
   readonly label: string;
@@ -12,7 +13,7 @@ interface NavItem {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TuiButton],
+  imports: [RouterLink, RouterLinkActive, TuiButton, PILL_TABS],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,20 +30,6 @@ export class HeaderComponent {
     { label: 'О компании', route: '/about' },
     { label: 'Правила', route: '/rules' },
   ];
-  protected readonly sliderPosition = signal({ left: 0, width: 0, opacity: 0 });
-  private activeEl: HTMLElement | null = null;
-
-  protected updateSlider(el: HTMLElement): void {
-    this.activeEl = el;
-    this.sliderPosition.set({ left: el.offsetLeft, width: el.offsetWidth, opacity: 1 });
-  }
-
-  protected hideSlider(el: HTMLElement): void {
-    if (this.activeEl === el) {
-      this.activeEl = null;
-      this.sliderPosition.update((prev) => ({ ...prev, opacity: 0 }));
-    }
-  }
 
   protected openDialog(): void {
     this.authModal.open();
