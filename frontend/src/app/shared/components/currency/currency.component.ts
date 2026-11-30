@@ -14,6 +14,7 @@ import { LOT_STATUS_CONFIG } from '../../config/lot-status.config';
 export class CurrencyComponent {
   readonly value = input.required<number>();
   readonly color = input<LotStatus>('active');
+  readonly lineThrough = input<boolean>(false);
 
   protected readonly colorClass = computed(() => LOT_STATUS_CONFIG[this.color()].textClass);
 }

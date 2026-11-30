@@ -10,6 +10,10 @@ body:has(dialog[open]) {
 }
 
 @layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
   :root,
   [tuiTheme='dark'] {
     --tui-background-base: #000000; /* Back */
