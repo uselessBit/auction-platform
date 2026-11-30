@@ -1,0 +1,272 @@
+<div class="flex flex-col gap-4">
+  <div class="flex items-end justify-between">
+    <div class="flex flex-col gap-1">
+      <h2 class="text-2xl font-bold">Площадки хранения и личного осмотра</h2>
+
+      <p class="text-xs text-text/70">
+        Вы можете бесплатно осмотреть любой активный лот вживую со своим автоподборщиком до
+        завершения торгов
+      </p>
+    </div>
+
+    <div class="chip">Допуск на терминал по паспорту или ВУ</div>
+  </div>
+
+  <section class="grid w-full grid-flow-row grid-cols-5 gap-6">
+    <div
+      class="col-span-2 flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+    >
+      <app-pill-tabs>
+        @for (city of terminalsList; track city.key) {
+          <button
+            appPillTab
+            [pillActive]="selectedCity() === city.key"
+            [pillText]="city.tabLabel"
+            type="button"
+            class="flex-1"
+            (click)="selectCity(city.key)"
+          >
+            {{ city.tabLabel }}
+          </button>
+        }
+      </app-pill-tabs>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="chip chip--active inline-flex items-center gap-1 font-semibold">
+          <tui-icon icon="/assets/icons/active.svg" class="animate-pulse text-xs" />
+          {{ activeTerminal().badge }}
+        </div>
+
+        <div class="text-xs text-text/70">{{ activeTerminal().capacity }}</div>
+      </div>
+
+      <h3 class="text-lg font-semibold">{{ activeTerminal().address }}</h3>
+
+      <div
+        class="grid grid-cols-2 divide-x divide-stroke rounded-lg bg-blocks-second px-4 py-3 text-xs outline outline-1 outline-stroke"
+      >
+        <div class="pr-4">
+          <div class="text-text/70">График осмотра</div>
+          <div class="font-semibold">{{ activeTerminal().workingHours }}</div>
+        </div>
+
+        <div class="pl-4">
+          <div class="text-text/70">Дежурный эксперт</div>
+          <div class="font-semibold text-accent">{{ activeTerminal().expertPhone }}</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-text/70">
+        <span class="block">{{ activeTerminal().zoneTitle }}</span>
+        <span class="block">{{ activeTerminal().zoneDescription }}</span>
+      </p>
+
+      <div class="flex justify-between gap-2 border-t border-stroke pt-4 mt-auto items-center">
+        <div class="text-xs text-text/50">Предварительная запись не требуется</div>
+
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          [href]="activeTerminal().mapQueryUrl"
+          tuiButton
+          appearance="brand-inline"
+          iconEnd="/assets/icons/arrow-small-right.svg"
+          class="brand-icon-shift font-semibold"
+        >
+          Яндекс.Карты
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="col-span-3 flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+    >
+      <div class="flex items-start justify-between">
+        <div class="flex flex-col">
+          <h2 class="text-base font-bold">{{ activeTerminal().terminalHeader }}</h2>
+
+          <p class="text-xs text-text/70">
+            {{ activeTerminal().terminalSubheader }}
+          </p>
+        </div>
+
+        <div class="chip">{{ activeTerminal().securityBadge }}</div>
+      </div>
+
+      <div
+        class="overflow-hidden rounded-lg bg-blocks-second text-xs outline outline-1 outline-stroke"
+      >
+        <div
+          class="relative aspect-[696/200] w-full select-none overflow-hidden border-b border-stroke bg-back"
+        >
+          <div
+            class="pointer-events-none absolute inset-0 opacity-40"
+            style="
+              background-image:
+                linear-gradient(#323232 1px, transparent 1px),
+                linear-gradient(90deg, #323232 1px, transparent 1px);
+              background-size: 24px 24px;
+            "
+          ></div>
+
+          <div
+            class="pointer-events-none absolute h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-500"
+            [style.left]="activeTerminal().spotlightLeft"
+            [style.top]="activeTerminal().spotlightTop"
+            style="background: radial-gradient(circle, rgba(0, 188, 125, 0.18) 0%, transparent 70%)"
+          ></div>
+
+          <svg viewBox="0 0 696 200" fill="none" class="relative z-10 block h-full w-full">
+            <!-- Слой 1: Чистый контур Беларуси из Figma -->
+            <path
+              d="M255.088 -176.993L249.102 -170.994L240.123 -164.996V-149.996H252.097L261.076 -146.992L249.102 -125.993H231.143L222.164 -122.99L216.175 -116.989H204.203L195.223 -110.987L192.23
+          -101.989V-92.9884L189.238 -86.9851V-77.9862L180.258 -62.9824L177.264 -53.9839L180.258 -44.9818L189.238 -38.985V-29.9812L180.258 -26.978L171.279 -32.9812L165.29 -38.985L156.31
+          -41.9785L144.336 -35.9817L138.351 -29.9812H129.371L120.392 -26.978L123.383 -11.9774H114.403L102.431 -14.9806L96.4455 -8.97894L87.4663 -5.98053L66.5125 -8.97894L45.5591 -5.98053L24.6056
+          -8.97894L27.5999 3.02322L51.5444 81.0274V96.0328L48.5535 117.032L33.5852 135.036L15.626 144.038L0.659424 159.038L9.63903 171.04L27.5999 186.041L24.6056 231.046L30.5925 225.044L42.5647
+          222.044L54.5388 225.044L72.4981 216.04L81.4774 210.043L84.4718 201.041L93.4515 198.041L147.331 189.04L159.304 192.04L180.258 195.043L192.23 192.04L210.19 201.041L231.143
+          207.043H240.123H252.097L261.076 210.043L270.056 213.042L282.03 219.044V228.043L291.009 234.044L311.961 231.046L314.956 243.048L320.941 249.045L329.921 243.048L341.894 240.045L350.874
+          237.044L359.854 231.046L368.833 237.044L377.813 240.045L389.788 237.044L395.772 246.046L404.754 252.045L425.707 231.046L443.665 240.045L446.656 249.045L455.639 255.048L464.622
+          252.045H476.593L497.542 249.045H509.52L518.499 252.045L524.487 261.047L536.457 258.048L539.449 249.045L536.457 231.046L539.449 219.044V210.043L545.436 201.041L566.393 180.041L578.364
+          177.037H587.343L599.317 171.04H623.262L617.279 147.036L620.27 138.036L614.283 129.032L605.304 126.034L608.3 117.032L602.313 111.033L605.304 102.031L602.313 93.0296L587.343
+          81.0274L584.351 72.0305L596.325 69.0317V60.0299L605.304 57.0267H617.279L632.241 69.0317L653.198 72.0305L662.177 66.0284L680.135 54.0311L686.122 48.0278L695.105 42.0245L692.109
+          27.0239H680.135L674.148 21.0271L677.143 12.0233L668.164 9.02008L659.186 3.02322L629.249 6.02646L623.262 -2.97726L626.258 -8.97894L623.262 -17.9779L617.279 -23.9795L599.317
+          -32.9812L593.33 -41.9785L578.364 -65.9813L572.377 -80.9819L557.414 -92.9884L554.419 -101.989L557.414 -107.989L566.393 -113.986L569.385 -122.99V-131.99L566.393 -137.991L560.406
+          -143.993V-152.991L563.398 -161.993L560.406 -173.997H551.427L539.449 -188.994L530.47 -194.996L521.491 -197.995L512.512 -200.999L491.559 -197.995L482.58 -194.996L473.601 -191.997L455.639
+          -185.994L458.635 -203.994L440.673 -213L431.694 -215.999L410.741 -213L404.754 -221.997L395.772 -225.001L374.82 -221.997L371.829 -228H356.861L347.883 -225.001L332.915 -213L329.921
+          -203.994L317.946 -188.994H305.976L285.021 -194.996L279.035 -188.994L276.041 -182.995L267.062 -176.993L255.088 -179.996V-176.993Z"
+              class="fill-blocks stroke-text/35"
+              stroke-width="1.2"
+              stroke-dasharray="4 4"
+              stroke-linejoin="round"
+            />
+
+            <!-- Слой 2: Магистрали Р99, М6 и М1 -->
+            <path
+              d="M 58,28 Q 68,95 46,162"
+              class="stroke-stroke"
+              stroke-width="1.2"
+              stroke-dasharray="4 4"
+            />
+
+            <path
+              d="M 316,48 Q 186,20 58,28"
+              class="stroke-accent transition-all duration-300"
+              stroke-width="1.8"
+              [attr.stroke-opacity]="selectedCity() === 'brest' ? 0.2 : 0.85"
+            />
+            <text
+              x="188"
+              y="16"
+              text-anchor="middle"
+              font-size="10"
+              font-weight="500"
+              [class]="
+                'transition-colors duration-300 ' +
+                (selectedCity() === 'grodno' ? 'fill-accent' : 'fill-text/50')
+              "
+            >
+              Трасса М6 (275 км)
+            </text>
+
+            <path
+              d="M 316,48 Q 190,118 46,162"
+              class="stroke-accent transition-all duration-300"
+              stroke-width="1.8"
+              [attr.stroke-opacity]="selectedCity() === 'grodno' ? 0.2 : 0.85"
+            />
+            <text
+              x="235"
+              y="132"
+              text-anchor="middle"
+              font-size="10"
+              font-weight="500"
+              [class]="
+                'transition-colors duration-300 ' +
+                (selectedCity() === 'brest' ? 'fill-accent' : 'fill-text/50')
+              "
+            >
+              Магистраль М1 / Е30 (348 км)
+            </text>
+
+            <!-- Слой 3: Восточные ориентиры (Могилёв и Гомель) -->
+            <g class="pointer-events-none opacity-60">
+              <circle cx="496" cy="36" r="2.5" class="fill-text/50" />
+              <text
+                x="496"
+                y="25"
+                text-anchor="middle"
+                font-size="10"
+                font-weight="500"
+                class="fill-text/50"
+              >
+                Могилёв
+              </text>
+
+              <circle cx="548" cy="152" r="2.5" class="fill-text/50" />
+              <text
+                x="548"
+                y="141"
+                text-anchor="middle"
+                font-size="10"
+                font-weight="500"
+                class="fill-text/50"
+              >
+                Гомель
+              </text>
+            </g>
+
+            <!-- Слой 4: Интерактивные узлы терминалов -->
+            @for (city of terminalsList; track city.key) {
+              <g class="cursor-pointer" (click)="selectCity(city.key)">
+                <circle [attr.cx]="city.cx" [attr.cy]="city.cy" r="22" fill="transparent" />
+
+                @if (selectedCity() === city.key) {
+                  <circle [attr.cx]="city.cx" [attr.cy]="city.cy" r="12" class="fill-accent/20 animate-pulse" />
+                }
+
+                <circle
+                  [attr.cx]="city.cx"
+                  [attr.cy]="city.cy"
+                  [attr.r]="selectedCity() === city.key ? 5.5 : 4.5"
+                  stroke-width="2"
+                  [class]="
+                    'transition-all duration-200 ' +
+                    (selectedCity() === city.key
+                      ? 'fill-accent stroke-text'
+                      : 'fill-blocks stroke-text/50')
+                  "
+                />
+
+                <text
+                  [attr.x]="city.cx"
+                  [attr.y]="city.labelY"
+                  text-anchor="middle"
+                  font-size="11"
+                  [attr.font-weight]="selectedCity() === city.key ? 700 : 600"
+                  [class]="
+                    'transition-colors duration-200 ' +
+                    (selectedCity() === city.key ? 'fill-accent' : 'fill-text/70')
+                  "
+                >
+                  {{ city.tabLabel }}
+                </text>
+              </g>
+            }
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-3 divide-x divide-stroke px-4 py-3">
+          @for (tool of inspectionTools; track tool.title) {
+            <div class="flex flex-col gap-1 px-4 first:pl-0 last:pr-0">
+              <div class="flex items-center gap-2 font-semibold text-accent">
+                <tui-icon icon="/assets/icons/check.svg" class="text-xs" />
+                {{ tool.title }}
+              </div>
+              <div class="text-text/70">{{ tool.description }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
