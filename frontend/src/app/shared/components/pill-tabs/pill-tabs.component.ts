@@ -4,6 +4,7 @@ import {
   contentChildren,
   effect,
   inject,
+  input,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
@@ -21,11 +22,13 @@ import { isPlatformBrowser } from '@angular/common';
 export class PillTabsComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+  readonly isVertical = input<boolean>(false);
+
   private readonly tabs = contentChildren(PillTabDirective);
   private isInitialized = false;
 
-  protected readonly sliderPosition = signal({ left: 0, width: 0, opacity: 0 });
-  protected readonly isAnimated = signal(false);
+  protected readonly sliderPosition = signal({ left: 0, top: 0, width: 0, height: 0, opacity: 0 });
+  protected readonly isAnimated = signal<boolean>(false);
 
   constructor() {
     effect(
@@ -38,7 +41,13 @@ export class PillTabsComponent {
 
         if (activeTab) {
           const el = activeTab.elementRef.nativeElement;
-          this.sliderPosition.set({ left: el.offsetLeft, width: el.offsetWidth, opacity: 1 });
+          this.sliderPosition.set({
+            left: el.offsetLeft,
+            top: el.offsetTop,
+            width: el.offsetWidth,
+            height: el.offsetHeight,
+            opacity: 1,
+          });
 
           if (!this.isInitialized) {
             this.isInitialized = true;
