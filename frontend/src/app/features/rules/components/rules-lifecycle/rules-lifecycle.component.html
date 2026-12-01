@@ -1,0 +1,77 @@
+<div
+  class="flex flex-col overflow-hidden rounded-[2rem] bg-blocks outline outline-1 outline-stroke"
+>
+  <div class="flex flex-col gap-2 p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="text-xs font-semibold text-accent">Раздел 02</h3>
+
+      <div class="chip">Интерактивная схема состояний</div>
+    </div>
+
+    <h2 class="text-xl font-bold">Жизненный цикл и 5 статусов лота на площадке</h2>
+
+    <p class="text-xs text-text/70">
+      Каждый автомобиль проходит строгую цепочку состояний от анонса до выдачи победителю. Выберите
+      этап ниже, чтобы увидеть регламент:
+    </p>
+  </div>
+
+  <div class="grid grid-cols-3 divide-x divide-stroke border-t border-stroke">
+    <div class="flex flex-col justify-between gap-2 p-4">
+      @for (phase of phasesList; track phase.status) {
+        <button
+          type="button"
+          class="flex items-center justify-between rounded-2xl border border-stroke p-2 transition-all duration-300 ease-out"
+          [class]="
+            selectedStatus() === phase.status
+              ? 'bg-stroke'
+              : 'bg-blocks-second opacity-70 hover:bg-stroke/40 hover:opacity-100'
+          "
+          (click)="selectStatus(phase.status)"
+        >
+          <app-lot-status-badge [status]="phase.status" />
+
+          <div
+            class="pr-2 text-xs transition-colors duration-300 ease-out"
+            [class]="selectedStatus() === phase.status ? phase.textClass : 'text-text/50'"
+          >
+            @if (phase.status === 'cancelled') {
+              <tui-icon icon="/assets/icons/x.svg" class="text-xs" />
+            } @else {
+              {{ phase.navStepLabel }}
+            }
+          </div>
+        </button>
+      }
+    </div>
+
+    <div class="col-span-2 flex flex-col divide-y divide-stroke">
+      <div class="p-4">
+        <div class="text-xs font-semibold" [class]="selectedLifecycle().textClass">
+          {{ selectedLifecycle().stageHeader }}
+        </div>
+
+        <div class="text-base font-semibold">
+          {{ selectedLifecycle().title }}
+        </div>
+
+        <div class="pt-1 text-xs text-text/70">{{ selectedLifecycle().badgeHint }}</div>
+      </div>
+
+      @for (row of lifecycleRowTitles; track row.key) {
+        <div class="grid flex-1 grid-cols-3 gap-2 p-4 text-xs">
+          <div>
+            <div class="font-semibold">{{ row.label }}</div>
+            <div class="truncate" [class]="selectedLifecycle().textClass">
+              {{ selectedLifecycle()[row.key].hint }}
+            </div>
+          </div>
+
+          <div class="col-span-2 min-h-12 text-text/70">
+            {{ selectedLifecycle()[row.key].text }}
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
