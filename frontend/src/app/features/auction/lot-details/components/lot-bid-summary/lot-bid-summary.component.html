@@ -6,6 +6,7 @@
         <app-currency
           [value]="lot().status === 'upcoming' ? lot().startPriceByn : lot().currentBidByn"
           [color]="lot().status"
+          [lineThrough]="lot().status === 'cancelled'"
         />
       </h1>
 

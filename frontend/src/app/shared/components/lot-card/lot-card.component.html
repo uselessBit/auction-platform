@@ -97,7 +97,7 @@
             <div class="text-xs font-semibold opacity-50">Итоговая цена</div>
 
             <div class="text-3xl font-bold">
-              <app-currency [value]="currentLot.currentBidByn" [color]="currentLot.status" />
+              <app-currency [value]="currentLot.currentBidByn" [color]="currentLot.status" [lineThrough]="currentLot.status === 'cancelled'" />
             </div>
           </div>
         }
