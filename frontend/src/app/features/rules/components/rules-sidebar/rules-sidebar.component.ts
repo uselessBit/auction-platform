@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { DecimalPipe, DOCUMENT } from '@angular/common';
 import { TuiIcon } from '@taiga-ui/core';
 import { PILL_TABS } from '../../../../shared/components/pill-tabs/pill-tabs.component';
 import { RouterLink } from '@angular/router';
@@ -62,12 +69,63 @@ const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RulesSidebarComponent {
+  private readonly doc = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
+
+  private isClickScrolling = false;
+  private scrollUnlockTimer: ReturnType<typeof setTimeout> | null = null;
+
   protected readonly navItems: readonly NavItem[] = NAV_ITEMS;
   protected readonly legalDocuments: readonly LegalDocument[] = LEGAL_DOCUMENTS;
 
   protected readonly selectedItem = signal<NavItemKey>('access');
 
+  constructor() {
+    afterNextRender(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (this.isClickScrolling) {
+            return;
+          }
+
+          const activeEntry = entries.find((entry) => entry.isIntersecting);
+          if (!activeEntry) {
+            return;
+          }
+
+          const matchedItem = NAV_ITEMS.find((item) => item.sectionId === activeEntry.target.id);
+          if (matchedItem) {
+            this.selectedItem.set(matchedItem.key);
+          }
+        },
+        { rootMargin: '-20% 0px -65% 0px' },
+      );
+
+      for (const item of NAV_ITEMS) {
+        const selectionEl = this.doc.getElementById(item.sectionId);
+        if (selectionEl) {
+          observer.observe(selectionEl);
+        }
+      }
+
+      this.destroyRef.onDestroy(() => {
+        observer.disconnect();
+        if (this.scrollUnlockTimer) {
+          clearTimeout(this.scrollUnlockTimer);
+        }
+      });
+    });
+  }
+
   protected selectItem(item: NavItemKey): void {
     this.selectedItem.set(item);
+
+    this.isClickScrolling = true;
+    if (this.scrollUnlockTimer) {
+      clearTimeout(this.scrollUnlockTimer);
+    }
+    this.scrollUnlockTimer = setTimeout(() => {
+      this.isClickScrolling = false;
+    }, 700);
   }
 }
