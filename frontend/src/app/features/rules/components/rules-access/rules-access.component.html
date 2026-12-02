@@ -1,0 +1,115 @@
+<div
+  class="flex flex-col overflow-hidden rounded-[2rem] bg-blocks outline outline-1 outline-stroke"
+>
+  <div class="flex flex-col gap-2 p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="text-xs font-semibold text-accent">Раздел 01</h3>
+
+      <div class="chip chip--accent flex items-center gap-1 font-semibold">
+        <tui-icon icon="/assets/icons/check.svg" class="shrink-0 text-xs" />Проверка за 15 - 30
+        минут
+      </div>
+    </div>
+
+    <h2 class="text-xl font-bold">Уровни доступа участников и транзитная проверка документов</h2>
+
+    <p class="text-xs text-text/70">
+      Просмотр каталога открыт для всех посетителей, а полный 17-значный VIN-код и размещение ставок
+      открываются поэтапно по мере верификации профиля (4 шага допуска):
+    </p>
+  </div>
+
+  <div class="flex flex-col divide-y divide-stroke border-t border-stroke text-xs">
+    <div class="grid grid-cols-4 items-center px-6 py-3 font-semibold text-text/70">
+      <div>Ступень верификации аккаунта</div>
+      <div class="text-center">Прогресс</div>
+      <div>Доступные функции каталога</div>
+      <div class="text-right">Следующий шаг к ставкам</div>
+    </div>
+
+    @for (step of accessStepItems; track step.stepNumber) {
+      <div
+        class="grid grid-cols-4 items-center px-6 py-3"
+        [class]="step.variant === 'completed' ? 'bg-accent-second/20' : ''"
+      >
+        <div class="flex items-center gap-2">
+          @switch (step.variant) {
+            @case ('muted') {
+              <div
+                class="flex size-6 items-center justify-center rounded-lg border border-stroke bg-blocks-second text-xs font-semibold text-text/50"
+              >
+                {{ step.stepNumber }}
+              </div>
+              <span class="text-text/70">{{ step.title }}</span>
+            }
+            @case ('step') {
+              <div
+                class="flex size-6 items-center justify-center rounded-lg border border-accent bg-accent-second text-xs font-semibold text-accent"
+              >
+                {{ step.stepNumber }}
+              </div>
+              {{ step.title }}
+            }
+            @case ('completed') {
+              <div
+                class="flex size-6 items-center justify-center rounded-lg bg-accent text-xs font-semibold"
+              >
+                <tui-icon
+                  icon="/assets/icons/check.svg"
+                  class="shrink-0 text-xs text-accent-second"
+                />
+              </div>
+              <span class="font-semibold text-accent">{{ step.title }}</span>
+            }
+          }
+        </div>
+        <div class="mx-6 h-1 rounded-full bg-stroke">
+          <div
+            class="h-1 rounded-full bg-accent"
+            [style.width.%]="step.progressPercent"
+            [class.shadow-brand-glow]="step.variant === 'completed'"
+            [class.brightness-110]="step.variant === 'completed'"
+          ></div>
+        </div>
+        <div
+          class="flex items-center gap-2"
+          [class]="step.variant === 'muted' ? 'text-text/70' : 'text-accent'"
+        >
+          @if (step.featureIcon) {
+            <tui-icon [icon]="step.featureIcon" class="shrink-0 text-xs" />
+          }
+          {{ step.featureText }}
+        </div>
+        @if (step.variant === 'completed') {
+          <div class="chip chip--accent ml-auto flex items-center gap-1 font-semibold">
+            <tui-icon icon="/assets/icons/active.svg" class="animate-pulse text-xs" />{{
+              step.nextStepBadge
+            }}
+          </div>
+        } @else {
+          <div class="chip ml-auto text-text/70">{{ step.nextStepBadge }}</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="flex gap-6 border-t border-stroke bg-blocks p-6">
+    <tui-icon
+      icon="/assets/icons/shield-check.svg"
+      class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-second text-base text-accent outline outline-1 outline-accent"
+    />
+
+    <div class="flex flex-col gap-2">
+      <h3 class="text-base font-bold">
+        Транзитная сверка паспорта без хранения фото (Закон РБ № 99-З)
+      </h3>
+
+      <p class="text-xs text-text/70">
+        Мы не накапливаем копии паспортов на сервере: сразу после сверки анкеты модератором (15 - 30
+        минут) снимки физически удаляются из хранилища. Если фото оказалось размытым или обрезанным
+        (статус «Отклонено»), вы можете сразу бесплатно загрузить четкий кадр без блокировки
+        аккаунта.
+      </p>
+    </div>
+  </div>
+</div>

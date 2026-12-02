@@ -1,0 +1,80 @@
+<section class="grid w-full grid-flow-row grid-cols-5 gap-6">
+  <div
+    class="col-span-3 flex flex-col gap-4 overflow-hidden rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+  >
+    <div class="relative flex flex-1 flex-col gap-4">
+      <div class="relative flex flex-col gap-4">
+        <div class="flex gap-2">
+          <div class="chip chip--accent inline-flex items-center gap-1 font-semibold">
+            <tui-icon icon="/assets/icons/active.svg" class="animate-pulse text-xs" />
+            B2B-направление
+          </div>
+          <div class="chip text-text/50">Безналичный расчет и ЭСЧФ</div>
+        </div>
+
+        <h2 class="text-2xl font-bold">
+          Приглашаем к сотрудничеству страховые компании, лизинг, СТО и авторазборки
+        </h2>
+
+        <p class="text-xs text-text/70">
+          Для корпоративных поставщиков берем на себя эвакуацию аварийного актива на терминал,
+          ответственное хранение, дефектовку и проведение открытых торгов. Для автосервисов и
+          юридических лиц предоставляем B2B-аккаунты с перечислением гарантийного депозита по
+          безналу.
+        </p>
+      </div>
+
+      <div
+        class="mt-auto grid grid-cols-2 items-center divide-x divide-stroke border-t border-stroke pt-4 text-xs"
+      >
+        <div class="pr-4">
+          <div class="text-text/70">Отдел корпоративных продаж (B2B):</div>
+          <div class="font-semibold">b2b&#64;secondrive.by • +375 (29) 600-10-20</div>
+        </div>
+
+        <div class="pl-4">
+          <div class="text-text/70">Служба поддержки участников:</div>
+          <div class="font-semibold">support&#64;secondrive.by • Ежедневно 09:00 - 21:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="col-span-2 flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+  >
+    <div class="flex items-start justify-between">
+      <h2 class="text-base font-bold">Реквизиты оператора площадки</h2>
+
+      <div class="chip">Резидент РБ</div>
+    </div>
+
+    <div class="flex flex-col divide-y divide-stroke">
+      @for (req of requisites; track req.label) {
+        <div class="flex items-center justify-between gap-2 py-3 text-xs last:pb-0 first:pt-0">
+          <div class="text-text/70">
+            {{ req.label }}
+          </div>
+
+          <div class="font-semibold" [class.text-accent]="req.isAccent">
+            {{ req.value }}
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="mt-auto flex items-center justify-between gap-2 border-t border-stroke pt-4">
+      <div class="text-xs text-text/50">Все расчеты в белорусских рублях (BYN)</div>
+
+      <a
+        routerLink="/rules"
+        tuiButton
+        appearance="brand-inline"
+        iconEnd="/assets/icons/arrow-small-right.svg"
+        class="brand-icon-shift"
+      >
+        Правила площадки
+      </a>
+    </div>
+  </div>
+</section>

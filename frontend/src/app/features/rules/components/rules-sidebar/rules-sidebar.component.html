@@ -1,0 +1,53 @@
+<div class="flex flex-col gap-6">
+  <section
+    class="flex flex-col gap-2 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+  >
+    <h2 class="font-semibold">Содержание регламента</h2>
+
+    <app-pill-tabs [isVertical]="true">
+      @for (item of navItems; track item.key) {
+        <a
+          [routerLink]="[]"
+          [fragment]="item.sectionId"
+          appPillTab
+          [pillActive]="selectedItem() === item.key"
+          class="w-full justify-between"
+          (click)="selectItem(item.key)"
+        >
+          <span>{{ $index + 1 }}. {{ item.label }}</span>
+          <span>{{ $index + 1 | number: '2.0-0' }}</span>
+        </a>
+      }
+    </app-pill-tabs>
+  </section>
+
+  <section
+    class="flex flex-col gap-2 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
+  >
+    <div class="flex items-center justify-between">
+      <h2 class="font-semibold">Правовые документы</h2>
+
+      <div class="text-xs text-text/70">PDF</div>
+    </div>
+
+    @for (doc of legalDocuments; track doc.title) {
+      <a
+        [href]="doc.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-between gap-1 rounded-lg bg-blocks-second px-3 py-2 text-xs outline outline-1 outline-stroke transition-[background-color,opacity] duration-300 ease-out hover:bg-stroke active:opacity-90"
+      >
+        <div class="flex min-w-0 flex-1 items-center gap-2">
+          <tui-icon [icon]="doc.icon" class="shrink-0 text-xs text-accent" />
+
+          <div class="flex min-w-0 flex-col gap-1">
+            <div class="truncate font-semibold" [title]="doc.title">{{ doc.title }}</div>
+            <div class="truncate text-text/70" [title]="doc.subtitle">{{ doc.subtitle }}</div>
+          </div>
+        </div>
+
+        <div class="text-text/50">{{ doc.sizeLabel }}</div>
+      </a>
+    }
+  </section>
+</div>
