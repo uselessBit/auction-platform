@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+
+input[tuiSlider] {
+  --tui-background-neutral-2: theme('colors.stroke');
+}
