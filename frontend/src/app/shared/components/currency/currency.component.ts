@@ -13,8 +13,11 @@ import { LOT_STATUS_CONFIG } from '../../config/lot-status.config';
 })
 export class CurrencyComponent {
   readonly value = input.required<number>();
-  readonly color = input<LotStatus>('active');
+  readonly color = input<LotStatus | 'accent'>('accent');
   readonly lineThrough = input<boolean>(false);
 
-  protected readonly colorClass = computed(() => LOT_STATUS_CONFIG[this.color()].textClass);
+  protected readonly colorClass = computed(() => {
+    const currentColor = this.color();
+    return currentColor === 'accent' ? 'text-accent' : LOT_STATUS_CONFIG[currentColor].textClass;
+  });
 }

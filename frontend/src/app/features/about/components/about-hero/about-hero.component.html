@@ -10,7 +10,7 @@
       <div class="relative flex flex-col gap-10">
         <div class="relative flex flex-col gap-4">
           <div class="flex gap-2">
-            <div class="chip chip--active inline-flex items-center gap-1 font-semibold">
+            <div class="chip chip--accent inline-flex items-center gap-1 font-semibold">
               <tui-icon icon="/assets/icons/active.svg" class="animate-pulse text-xs" />
               Специализированный автоаукцион РБ
             </div>
@@ -91,7 +91,6 @@
 
               <app-currency
                 [value]="currentLot.currentBidByn"
-                color="active"
                 class="text-xl font-semibold"
               ></app-currency>
             </div>
@@ -159,7 +158,6 @@
               Итого под ключ:
               <app-currency
                 [value]="currentLot.totalKeyCostByn"
-                color="active"
                 class="font-semibold text-text"
               ></app-currency>
               вместо {{ currentLot.marketPriceByn | number }}
@@ -169,7 +167,7 @@
 
           <div class="text-2xl font-semibold">
             <span class="text-accent">+</span>
-            <app-currency [value]="currentLot.benefitByn" color="active"></app-currency>
+            <app-currency [value]="currentLot.benefitByn"></app-currency>
           </div>
         </div>
       </div>
