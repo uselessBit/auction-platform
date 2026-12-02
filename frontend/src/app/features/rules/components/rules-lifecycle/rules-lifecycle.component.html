@@ -29,7 +29,7 @@
           "
           (click)="selectStatus(phase.status)"
         >
-          <app-lot-status-badge [status]="phase.status" />
+          <app-lot-status-badge [status]="phase.status" size="md" />
 
           <div
             class="pr-2 text-xs transition-colors duration-300 ease-out"
@@ -45,33 +45,37 @@
       }
     </div>
 
-    <div class="col-span-2 flex flex-col divide-y divide-stroke">
-      <div class="p-4">
-        <div class="text-xs font-semibold" [class]="selectedLifecycle().textClass">
-          {{ selectedLifecycle().stageHeader }}
+    @for (current of [selectedLifecycle()]; track current.status) {
+      <div class="col-span-2 overflow-hidden flex flex-col divide-y divide-stroke">
+        <div class="animate-slide-right p-4">
+          <div class="text-xs font-semibold" [class]="current.textClass">
+            {{ current.stageHeader }}
+          </div>
+
+          <div class="text-base font-semibold">
+            {{ current.title }}
+          </div>
+
+          <div class="pt-1 text-xs text-text/70">{{ current.badgeHint }}</div>
         </div>
 
-        <div class="text-base font-semibold">
-          {{ selectedLifecycle().title }}
-        </div>
+        @for (row of lifecycleRowTitles; track row.key) {
+          <div class="flex-1 p-4 text-xs">
+            <div class="animate-slide-right grid grid-cols-3 gap-2">
+              <div>
+                <div class="font-semibold">{{ row.label }}</div>
+                <div class="truncate" [class]="current.textClass">
+                  {{ current[row.key].hint }}
+                </div>
+              </div>
 
-        <div class="pt-1 text-xs text-text/70">{{ selectedLifecycle().badgeHint }}</div>
-      </div>
-
-      @for (row of lifecycleRowTitles; track row.key) {
-        <div class="grid flex-1 grid-cols-3 gap-2 p-4 text-xs">
-          <div>
-            <div class="font-semibold">{{ row.label }}</div>
-            <div class="truncate" [class]="selectedLifecycle().textClass">
-              {{ selectedLifecycle()[row.key].hint }}
+              <div class="col-span-2 min-h-12 text-text/70">
+                {{ current[row.key].text }}
+              </div>
             </div>
           </div>
-
-          <div class="col-span-2 min-h-12 text-text/70">
-            {{ selectedLifecycle()[row.key].text }}
-          </div>
-        </div>
-      }
-    </div>
+        }
+      </div>
+    }
   </div>
 </div>
