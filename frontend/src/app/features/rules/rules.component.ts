@@ -6,6 +6,7 @@ import { RulesLifecycleComponent } from './components/rules-lifecycle/rules-life
 import { RulesFinanceComponent } from './components/rules-finance/rules-finance.component';
 import { RulesBiddingComponent } from './components/rules-bidding/rules-bidding.component';
 import { RulesRestrictionsComponent } from './components/rules-restrictions/rules-restrictions.component';
+import { RulesFaqComponent } from './components/rules-faq/rules-faq.component';
 
 @Component({
   selector: 'app-rules',
@@ -17,6 +18,7 @@ import { RulesRestrictionsComponent } from './components/rules-restrictions/rule
     RulesFinanceComponent,
     RulesBiddingComponent,
     RulesRestrictionsComponent,
+    RulesFaqComponent,
   ],
   standalone: true,
   templateUrl: './rules.component.html',
