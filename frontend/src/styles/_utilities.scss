@@ -12,4 +12,8 @@
   &--accent {
     @apply border-accent bg-accent-second text-accent;
   }
+
+  &--cancelled {
+    @apply border-cancelled bg-cancelled-back text-cancelled;
+  }
 }
