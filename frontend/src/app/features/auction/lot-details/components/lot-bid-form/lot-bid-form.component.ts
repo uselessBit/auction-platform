@@ -41,6 +41,10 @@ export class LotBidFormComponent {
   readonly lot = input.required<LotDetails>();
   readonly bidRequested = output<number>();
 
+  protected readonly amountControl = new FormControl<number | null>(null, [Validators.required]);
+
+  private readonly amountEvents = toSignal(this.amountControl.events);
+
   protected readonly quickBids = computed(() => {
     const { bidStepByn, currentBidByn } = this.lot();
 
@@ -54,9 +58,6 @@ export class LotBidFormComponent {
     });
   });
   protected readonly minBid = computed(() => this.lot().currentBidByn + this.lot().bidStepByn);
-  protected readonly amountControl = new FormControl<number | null>(null, [Validators.required]);
-
-  private readonly amountEvents = toSignal(this.amountControl.events);
   protected readonly bidFeedback = computed<AmountFormState>(() => {
     this.amountEvents();
 
@@ -90,6 +91,10 @@ export class LotBidFormComponent {
     });
   }
 
+  resetCustomBid(): void {
+    this.amountControl.reset();
+  }
+
   protected onCustomBid(): void {
     this.amountControl.markAllAsTouched();
     if (this.amountControl.invalid || this.amountControl.value === null) {
@@ -101,9 +106,5 @@ export class LotBidFormComponent {
 
   protected onQuickBid(value: number): void {
     this.bidRequested.emit(this.lot().currentBidByn + value);
-  }
-
-  resetCustomBid(): void {
-    this.amountControl.reset();
   }
 }

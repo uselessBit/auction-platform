@@ -10,7 +10,7 @@ import { MOCK_LOT_DETAILS, MOCK_LOTS } from '../mock/lots.mock';
 export class LotsService {
   private readonly config = inject(API_CONFIG);
 
-  getLots(status?: LotStatus): Observable<Lot[]> {
+  getLots(status?: LotStatus): Observable<readonly Lot[]> {
     const lots = status ? MOCK_LOTS.filter((l) => l.status === status) : MOCK_LOTS;
     return of(lots).pipe(delay(300));
   }

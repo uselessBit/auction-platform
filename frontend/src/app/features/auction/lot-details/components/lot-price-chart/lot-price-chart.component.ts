@@ -43,7 +43,7 @@ export class LotPriceChartComponent {
 
     return Array.from({ length: steps + 1 }, (_, i) => {
       const value = Math.round(min + (height / steps) * i);
-      return `${value.toLocaleString()} BYN`;
+      return `${value.toLocaleString('ru-RU')} BYN`;
     });
   });
 
@@ -54,7 +54,8 @@ export class LotPriceChartComponent {
   protected readonly horizontalLinesHandler = TUI_ALWAYS_DASHED;
   protected readonly verticalLinesHandler: TuiLineHandler = (index, total) =>
     index === 0 ? 'solid' : index === total - 1 ? 'none' : 'dashed';
-  protected readonly yStringify: TuiStringHandler<number> = (y) => `${y.toLocaleString()} BYN`;
+  protected readonly yStringify: TuiStringHandler<number> = (y) =>
+    `${y.toLocaleString('ru-RU')} BYN`;
   protected readonly hintContent = ({ $implicit }: TuiContext<TuiPoint>): string =>
-    `${$implicit[1].toLocaleString()} BYN`;
+    `${$implicit[1].toLocaleString('ru-RU')} BYN`;
 }

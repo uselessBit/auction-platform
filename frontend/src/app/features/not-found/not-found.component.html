@@ -1,14 +1,9 @@
-<article class="animate-slide-up flex flex-col items-center gap-4">
-  <img src="/assets/images/404.svg" alt="404" />
-
-  <div class="flex flex-col items-center gap-1">
-    <h2 class="text-xl font-semibold">Страница не найдена</h2>
-    <p class="text-center text-sm opacity-70">
-      Запрашиваемый лот или раздел не существует<br />или был перемещен
-    </p>
-  </div>
-
-  <a routerLink="/catalog" tuiButton appearance="brand" routerLinkActive="brand-active">
-    Перейти в каталог
-  </a>
-</article>
+<section>
+  <app-empty-state
+    iconSrc="/assets/images/404.svg"
+    title="Страница не найдена"
+    description="Запрашиваемый лот или раздел не существует или был перемещен"
+    actionLabel="Перейти в каталог"
+    actionRoute="/catalog"
+  />
+</section>

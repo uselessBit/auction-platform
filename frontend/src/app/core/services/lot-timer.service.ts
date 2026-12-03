@@ -4,12 +4,30 @@ import { isPlatformBrowser } from '@angular/common';
 
 @Injectable()
 export class LotTimerService implements OnDestroy {
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   readonly timeLeft = signal<string>('');
   readonly isEnded = signal<boolean>(false);
 
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-
   private intervalSub?: Subscription;
+
+  start(endsAtIso: string): void {
+    this.updateTick(endsAtIso);
+
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.intervalSub?.unsubscribe();
+
+    this.intervalSub = timer(0, 1000).subscribe(() => {
+      this.updateTick(endsAtIso);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.intervalSub?.unsubscribe();
+  }
 
   private updateTick(endsAtIso: string): void {
     const diff = new Date(endsAtIso).getTime() - Date.now();
@@ -39,23 +57,5 @@ export class LotTimerService implements OnDestroy {
         );
       }
     }
-  }
-
-  start(endsAtIso: string): void {
-    this.updateTick(endsAtIso);
-
-    if (!this.isBrowser) {
-      return;
-    }
-
-    this.intervalSub?.unsubscribe();
-
-    this.intervalSub = timer(0, 1000).subscribe(() => {
-      this.updateTick(endsAtIso);
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.intervalSub?.unsubscribe();
   }
 }

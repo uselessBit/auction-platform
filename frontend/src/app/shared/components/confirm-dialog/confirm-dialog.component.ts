@@ -12,6 +12,7 @@ import { TuiButton } from '@taiga-ui/core';
 @Component({
   selector: 'app-confirm-dialog',
   imports: [TuiButton],
+  standalone: true,
   templateUrl: './confirm-dialog.component.html',
   styleUrl: './confirm-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

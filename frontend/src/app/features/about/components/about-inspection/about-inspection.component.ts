@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
-interface InspectionConfig {
+interface InspectionItem {
   readonly step: number;
   readonly badgeTitle: string;
   readonly title: string;
@@ -9,7 +9,7 @@ interface InspectionConfig {
   readonly footer: string;
 }
 
-const INSPECTION_CONFIG: readonly InspectionConfig[] = [
+const INSPECTION_CONFIG: readonly InspectionItem[] = [
   {
     step: 1,
     badgeTitle: 'Кузов',
@@ -53,5 +53,5 @@ const INSPECTION_CONFIG: readonly InspectionConfig[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutInspectionComponent {
-  protected readonly inspection = INSPECTION_CONFIG;
+  protected readonly inspectionItems: readonly InspectionItem[] = INSPECTION_CONFIG;
 }

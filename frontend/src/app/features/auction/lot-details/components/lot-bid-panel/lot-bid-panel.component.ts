@@ -55,12 +55,16 @@ export class LotBidPanelComponent {
   private readonly authService = inject(AuthService);
   private readonly financeService = inject(FinanceService);
 
+  private readonly confirmDialog = viewChild.required(ConfirmDialogComponent);
+  private readonly bidForm = viewChild(LotBidFormComponent);
+
   readonly lot = input.required<LotDetails>();
   readonly bidSubmit = output<number>();
   readonly blockedAction = output<BlockedBidStatus>();
 
-  protected readonly depositAmount = computed(() => Math.round(this.lot().startPriceByn * 0.1));
+  protected readonly pendingAction = signal<{ type: ConfirmDialog; amount: number } | null>(null);
 
+  protected readonly depositAmount = computed(() => Math.round(this.lot().startPriceByn * 0.1));
   protected readonly bidStatus = computed<BidStatusType>(() =>
     resolveBidStatus(
       this.lot(),
@@ -78,17 +82,10 @@ export class LotBidPanelComponent {
     const status = this.bidStatus();
     return this.isBlockedStatus(status) ? status : null;
   });
-
-  private isBlockedStatus(status: BidStatusType): status is BlockedBidStatus {
-    return BLOCKED_BID_STATUSES.has(status);
-  }
-  protected readonly pendingAction = signal<{ type: ConfirmDialog; amount: number } | null>(null);
   protected readonly dialogConfig = computed(() => {
     const action = this.pendingAction();
     return action ? CONFIRM_DIALOG_CONFIG[action.type] : null;
   });
-  private readonly confirmDialog = viewChild.required(ConfirmDialogComponent);
-  private readonly bidForm = viewChild(LotBidFormComponent);
 
   protected onBidRequested(amount: number): void {
     this.pendingAction.set({ type: 'bid', amount });
@@ -125,5 +122,9 @@ export class LotBidPanelComponent {
 
   protected onDialogClosed(): void {
     this.pendingAction.set(null);
+  }
+
+  private isBlockedStatus(status: BidStatusType): status is BlockedBidStatus {
+    return BLOCKED_BID_STATUSES.has(status);
   }
 }

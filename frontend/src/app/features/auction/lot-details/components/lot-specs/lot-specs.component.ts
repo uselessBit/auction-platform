@@ -30,7 +30,7 @@ export class LotSpecsComponent {
     },
     {
       label: 'Пробег',
-      value: `${this.lot().mileageKm.toLocaleString()} км`,
+      value: `${this.lot().mileageKm.toLocaleString('ru-RU')} км`,
     },
     {
       label: 'Коробка передач',

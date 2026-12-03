@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
 
-interface SuppliersConfig {
+interface SupplierItem {
   readonly badgeLabel: string;
   readonly badgeIcon: string;
   readonly sharePercent: number;
@@ -10,7 +10,7 @@ interface SuppliersConfig {
   readonly tags: readonly string[];
 }
 
-const SUPPLIERS_CONFIG: readonly SuppliersConfig[] = [
+const SUPPLIERS_CONFIG: readonly SupplierItem[] = [
   {
     badgeLabel: 'Страховые случаи (КАСКО)',
     badgeIcon: '/assets/icons/shield-check.svg',
@@ -49,5 +49,5 @@ const SUPPLIERS_CONFIG: readonly SuppliersConfig[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutSuppliersComponent {
-  protected readonly suppliers = SUPPLIERS_CONFIG;
+  protected readonly suppliers: readonly SupplierItem[] = SUPPLIERS_CONFIG;
 }

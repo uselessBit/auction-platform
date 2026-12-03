@@ -11,12 +11,11 @@ import { LotStatusBadgeComponent } from '../../../../../shared/components/lot-st
 import { DecimalPipe, DOCUMENT, isPlatformBrowser, NgOptimizedImage } from '@angular/common';
 import { FavoriteButtonComponent } from '../../../../../shared/components/favorite-button/favorite-button.component';
 import { TuiButton, TuiIcon } from '@taiga-ui/core';
-import { tuiCopyOptionsProvider } from '@taiga-ui/kit';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { FloatingBadgeComponent } from '../../../../../shared/components/floating-badge/floating-badge.component';
 import { LotImageViewerComponent } from '../lot-image-viewer/lot-image-viewer.component';
 import { AuthService } from '../../../../../core/services/auth.service';
-import { MaskPipe } from '../../../../../shared/pipes/mask-pipe';
+import { MaskPipe } from '../../../../../shared/pipes/mask.pipe';
 
 @Component({
   selector: 'app-lot-gallery',
@@ -32,7 +31,6 @@ import { MaskPipe } from '../../../../../shared/pipes/mask-pipe';
     MaskPipe,
   ],
   standalone: true,
-  providers: [tuiCopyOptionsProvider({ icon: '/assets/icons/copy.svg' })],
   templateUrl: './lot-gallery.component.html',
   styleUrl: './lot-gallery.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +39,12 @@ export class LotGalleryComponent {
   private readonly document = inject(DOCUMENT);
   private readonly clipboard = inject(Clipboard);
   private readonly authService = inject(AuthService);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  private readonly win = this.document.defaultView;
+  private get isShareSupported(): boolean {
+    return !!(this.win && 'share' in this.win.navigator);
+  }
 
   readonly lot = input.required<LotDetails>();
 
@@ -50,13 +54,7 @@ export class LotGalleryComponent {
   protected readonly isLinkCopied = signal<boolean>(false);
   protected readonly isVinCopied = signal<boolean>(false);
 
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly win = this.document.defaultView;
-  private get isShareSupported(): boolean {
-    return !!(this.win && 'share' in this.win.navigator);
-  }
-
-  protected copyVin() {
+  protected copyVin(): void {
     if (!this.isVinCopied()) {
       this.clipboard.copy(this.lot().vin);
       this.isVinCopied.set(true);
@@ -64,12 +62,7 @@ export class LotGalleryComponent {
     }
   }
 
-  private copyLink() {
-    this.isLinkCopied.set(true);
-    setTimeout(() => this.isLinkCopied.set(false), 1200);
-  }
-
-  protected async shareLot() {
+  protected async shareLot(): Promise<void> {
     if (!this.isBrowser || !this.win || this.isLinkCopied()) {
       return;
     }
@@ -103,5 +96,10 @@ export class LotGalleryComponent {
     if (this.index() > 0) {
       this.index.set(this.index() - 1);
     }
+  }
+
+  private copyLink(): void {
+    this.isLinkCopied.set(true);
+    setTimeout(() => this.isLinkCopied.set(false), 1200);
   }
 }

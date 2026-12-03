@@ -7,7 +7,7 @@
     </a>
 
     <app-pill-tabs>
-      @for (item of navItems; track item.label) {
+      @for (item of navItems; track item.route) {
       <a
         appPillTab
         [pillActive]="rla.isActive"
