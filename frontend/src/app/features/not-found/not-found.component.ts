@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { TuiButton } from '@taiga-ui/core';
+import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-not-found',
-  imports: [RouterLink, RouterLinkActive, TuiButton],
+  imports: [EmptyStateComponent],
   standalone: true,
   templateUrl: './not-found.component.html',
   styleUrl: './not-found.component.scss',

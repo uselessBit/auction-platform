@@ -22,25 +22,21 @@ export class LotImageViewerComponent {
   readonly images = input.required<readonly string[]>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
-  protected readonly index = signal<number>(0);
 
+  protected readonly index = signal<number>(0);
   protected readonly currentScale = signal<number>(1);
   protected readonly imagePan = signal({ x: 0, y: 0 });
-  protected readonly isDragging = signal<boolean>(false);
 
+  protected readonly isDragging = signal<boolean>(false);
   protected readonly isOpen = signal<boolean>(false);
-  protected readonly isZoom = computed(() => this.currentScale() > 1);
   protected readonly isClosing = signal<boolean>(false);
+
+  protected readonly isZoom = computed(() => this.currentScale() > 1);
 
   private startX = 0;
   private startY = 0;
   protected readonly maxScale: number = 3;
   protected readonly scaleStep: number = 0.5;
-
-  private resetZoom(): void {
-    this.currentScale.set(1);
-    this.imagePan.set({ x: 0, y: 0 });
-  }
 
   open(startIndex = 0): void {
     this.index.set(startIndex);
@@ -129,5 +125,10 @@ export class LotImageViewerComponent {
 
   protected mouseup(): void {
     this.isDragging.set(false);
+  }
+
+  private resetZoom(): void {
+    this.currentScale.set(1);
+    this.imagePan.set({ x: 0, y: 0 });
   }
 }

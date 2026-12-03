@@ -3,29 +3,20 @@
 >
   @if (activeLots$ | async; as lots) {
     @for (lot of lots; track lot.id) {
-      <app-lot-card [lot]="lot"></app-lot-card>
+      <app-lot-card [lot]="lot" />
     } @empty {
-      <div
-        class="empty-state animate-slide-up col-span-3 flex flex-col items-center justify-center gap-4"
-      >
-        <img src="/assets/images/car.svg" alt="car-icon" />
-
-        <div class="flex flex-col items-center gap-1">
-          <h2 class="text-xl font-semibold">Активных аукционов пока нет</h2>
-          <p class="text-center text-sm opacity-70">
-            Новые лоты уже проходят диагностику и скоро появятся на торгах.<br />Загляните позже или
-            изучите архив недавних сделок.
-          </p>
-        </div>
-
-        <a routerLink="/catalog/ended" tuiButton appearance="brand" routerLinkActive="brand-active">
-          Смотреть архив торгов
-        </a>
-      </div>
+      <app-empty-state
+        iconSrc="/assets/images/car.svg"
+        title="Активных аукционов пока нет"
+        description="Новые лоты уже проходят диагностику и скоро появятся на торгах. Загляните позже или изучите архив недавних сделок."
+        actionLabel="Смотреть архив торгов"
+        actionRoute="/catalog/ended"
+        class="col-span-full"
+      />
     }
   } @else {
-    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
-      <app-lot-card></app-lot-card>
+    @for (i of skeletonItems; track i) {
+      <app-lot-card />
     }
   }
 </section>

@@ -13,7 +13,7 @@ import {
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TuiButton, TuiErrorComponent, TuiErrorDirective, TuiInput } from '@taiga-ui/core';
 import { TuiButtonLoading, TuiInputPhoneDirective, TuiInputPin } from '@taiga-ui/kit';
-import { PhonePipe } from '../../../../pipes/phone-pipe';
+import { PhonePipe } from '../../../../pipes/phone.pipe';
 import {
   UpdateContactPayload,
   VerificationChannel,

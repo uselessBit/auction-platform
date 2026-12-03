@@ -5,31 +5,31 @@
     <div
       class="animate-slide-right sticky top-[calc(var(--header-height)+1.5rem)] col-span-2 flex flex-col gap-6 self-start"
     >
-      <app-lot-gallery [lot]="lot"></app-lot-gallery>
+      <app-lot-gallery [lot]="lot" />
       @if (lot.bids.length > 1) {
-        <app-lot-price-chart [lot]="lot"></app-lot-price-chart>
+        <app-lot-price-chart [lot]="lot" />
       }
       @if (bidHistoryStatuses.has(lot.status)) {
-        <app-lot-specs [lot]="lot"></app-lot-specs>
+        <app-lot-specs [lot]="lot" />
       }
     </div>
 
     <div
       class="animate-slide-left sticky top-[calc(var(--header-height)+1.5rem)] col-span-1 flex flex-col gap-6 self-start"
     >
-      <app-lot-bid-summary [lot]="lot"></app-lot-bid-summary>
+      <app-lot-bid-summary [lot]="lot" />
       @if (!bidHistoryStatuses.has(lot.status)) {
-        <app-lot-specs [lot]="lot"></app-lot-specs>
+        <app-lot-specs [lot]="lot" />
       }
       @if (lot.status === 'active') {
         <app-lot-bid-panel
           [lot]="lot"
           (bidSubmit)="onBidSubmit($event)"
           (blockedAction)="onBlockedAction($event)"
-        ></app-lot-bid-panel>
+        />
       }
       @if (bidHistoryStatuses.has(lot.status) && lot.bids.length > 0) {
-        <app-lot-bids-list [bids]="lot.bids" [status]="lot.status"></app-lot-bids-list>
+        <app-lot-bids-list [bids]="lot.bids" [status]="lot.status" />
       }
     </div>
   </section>

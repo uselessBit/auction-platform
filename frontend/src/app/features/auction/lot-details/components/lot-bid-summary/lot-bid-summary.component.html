@@ -1,14 +1,14 @@
 <article class="flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke">
   <div class="flex gap-1">
     <div class="flex flex-1 flex-col gap-1">
-      <h2 class="text-base font-semibold opacity-50">{{ timerConfig().title }}</h2>
-      <h1 class="text-5xl font-bold">
+      <h2 class="text-base font-semibold opacity-50">{{ statusConfig().priceLabel }}</h2>
+      <div class="text-5xl font-bold">
         <app-currency
           [value]="lot().status === 'upcoming' ? lot().startPriceByn : lot().currentBidByn"
           [color]="lot().status"
           [lineThrough]="lot().status === 'cancelled'"
         />
-      </h1>
+      </div>
 
       <app-bid-status-badge [status]="bidStatus()" />
     </div>
@@ -33,7 +33,7 @@
         </div>
 
         <div class="text-xs font-semibold" [class]="statusConfig().textClass">
-          {{ timerConfig().subtitle }}
+          {{ statusConfig().timerSubtitle }}
         </div>
       </div>
     }

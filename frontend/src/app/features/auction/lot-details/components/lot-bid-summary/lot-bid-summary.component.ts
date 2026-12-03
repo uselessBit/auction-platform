@@ -5,7 +5,6 @@ import {
   BidStatusType,
   DATE_VISIBLE_STATUSES,
   LotDetails,
-  LotStatus,
 } from '../../../../../core/models/lot.model';
 import { CurrencyComponent } from '../../../../../shared/components/currency/currency.component';
 import { BidStatusBadgeComponent } from '../../../../../shared/components/bid-status-badge/bid-status-badge.component';
@@ -13,39 +12,11 @@ import { LotTimerService } from '../../../../../core/services/lot-timer.service'
 import { AuthService } from '../../../../../core/services/auth.service';
 import { TuiIcon } from '@taiga-ui/core';
 import { DatePipe } from '@angular/common';
-import { MaskPipe } from '../../../../../shared/pipes/mask-pipe';
+import { MaskPipe } from '../../../../../shared/pipes/mask.pipe';
 import { FinanceService } from '../../../../../core/services/finance.service';
 import { resolveBidStatus } from '../../utils/bid-status.util';
 import { LotAuctionRulesComponent } from '../lot-auction-rules/lot-auction-rules.component';
-import { LOT_STATUS_CONFIG } from '../../../../../shared/config/lot-status.config';
-
-interface BidSummaryConfig {
-  readonly title: string;
-  readonly subtitle: string;
-}
-
-const BID_SUMMARY_CONFIG: Readonly<Record<LotStatus, BidSummaryConfig>> = {
-  upcoming: {
-    title: 'Начальная цена',
-    subtitle: 'до старта',
-  },
-  active: {
-    title: 'Текущая ставка',
-    subtitle: 'осталось',
-  },
-  finished: {
-    title: 'Итоговая цена',
-    subtitle: 'завершился',
-  },
-  sold: {
-    title: 'Итоговая цена',
-    subtitle: '-',
-  },
-  cancelled: {
-    title: 'Последняя цена',
-    subtitle: '-',
-  },
-};
+import { LOT_STATUS_CONFIG, LotStatusConfig } from '../../../../../shared/config/lot-status.config';
 
 @Component({
   selector: 'app-lot-bid-summary',
@@ -70,9 +41,6 @@ export class LotBidSummaryComponent {
 
   readonly lot = input.required<LotDetails>();
 
-  protected readonly timerConfig = computed<BidSummaryConfig>(
-    () => BID_SUMMARY_CONFIG[this.lot().status],
-  );
   protected readonly statusConfig = computed(() => LOT_STATUS_CONFIG[this.lot().status]);
   protected readonly bidStatus = computed<BidStatusType>(() =>
     resolveBidStatus(

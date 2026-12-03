@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { MaskPipe } from '../../../../../shared/pipes/mask-pipe';
+import { MaskPipe } from '../../../../../shared/pipes/mask.pipe';
 import { Bid, LotStatus } from '../../../../../core/models/lot.model';
 import { TuiIcon } from '@taiga-ui/core';
 import { CurrencyComponent } from '../../../../../shared/components/currency/currency.component';

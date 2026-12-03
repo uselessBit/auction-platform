@@ -19,12 +19,12 @@ import { RegisterPayload } from '../../../../../core/models/auth.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
-interface PasswordRulesConfig {
+interface PasswordRuleConfig {
   readonly label: string;
   readonly errorKey: string;
 }
 
-const PASSWORD_RULES_CONFIG: PasswordRulesConfig[] = [
+const PASSWORD_RULES_CONFIG: readonly PasswordRuleConfig[] = [
   { label: '8+ симв.', errorKey: 'minlength' },
   { label: 'A-Z и 0-9', errorKey: 'upperAndDigit' },
   { label: '! @ # $ % _', errorKey: 'specialChar' },

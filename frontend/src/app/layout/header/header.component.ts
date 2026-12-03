@@ -10,6 +10,13 @@ interface NavItem {
   readonly route: string;
 }
 
+const NAV_ITEMS: readonly NavItem[] = [
+  { label: 'Активные лоты', route: '/catalog' },
+  { label: 'Завершённые лоты', route: '/catalog/ended' },
+  { label: 'О компании', route: '/about' },
+  { label: 'Правила', route: '/rules' },
+];
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -24,12 +31,7 @@ export class HeaderComponent {
 
   protected readonly isAuthenticated = this.authService.isAuthenticated;
 
-  protected readonly navItems: NavItem[] = [
-    { label: 'Активные лоты', route: '/catalog' },
-    { label: 'Завершённые лоты', route: '/catalog/ended' },
-    { label: 'О компании', route: '/about' },
-    { label: 'Правила', route: '/rules' },
-  ];
+  protected readonly navItems: readonly NavItem[] = NAV_ITEMS;
 
   protected openDialog(): void {
     this.authModal.open();

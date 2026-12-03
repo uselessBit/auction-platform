@@ -54,13 +54,7 @@
           >
             <div>
               <div class="text-xs font-semibold opacity-50">
-                @if (currentLot.status === 'active') {
-                  Текущая ставка
-                } @else if (currentLot.status === 'upcoming') {
-                  Начальная цена
-                } @else if (currentLot.status === 'finished') {
-                  Итоговая цена
-                }
+                {{ statusConfig()?.priceLabel }}
               </div>
               <div class="text-3xl font-bold">
                 <app-currency
@@ -94,10 +88,14 @@
           <div
             class="mt-auto flex flex-col items-center justify-center rounded-2xl border border-stroke bg-blocks-second px-4 py-3"
           >
-            <div class="text-xs font-semibold opacity-50">Итоговая цена</div>
+            <div class="text-xs font-semibold opacity-50">{{ statusConfig()?.priceLabel }}</div>
 
             <div class="text-3xl font-bold">
-              <app-currency [value]="currentLot.currentBidByn" [color]="currentLot.status" [lineThrough]="currentLot.status === 'cancelled'" />
+              <app-currency
+                [value]="currentLot.currentBidByn"
+                [color]="currentLot.status"
+                [lineThrough]="currentLot.status === 'cancelled'"
+              />
             </div>
           </div>
         }
