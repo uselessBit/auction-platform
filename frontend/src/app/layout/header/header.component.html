@@ -1,12 +1,12 @@
 <header
   class="animate-slide-down h-[var(--header-height)] border-b border-stroke bg-blocks py-2 backdrop-blur-md"
 >
-  <div class="mx-auto flex w-full max-w-layout items-center justify-between px-6">
+  <div class="mx-auto flex w-full h-full max-w-layout items-center justify-between px-6">
     <a routerLink="/" class="transition-all duration-300 hover:opacity-80">
       <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="w-48" />
     </a>
 
-    <app-pill-tabs>
+    <app-pill-tabs class="hidden lg:block">
       @for (item of navItems; track item.route) {
       <a
         appPillTab

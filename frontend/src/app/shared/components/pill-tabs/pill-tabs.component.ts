@@ -18,6 +18,7 @@ import { isPlatformBrowser } from '@angular/common';
   templateUrl: './pill-tabs.component.html',
   styleUrl: './pill-tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
 })
 export class PillTabsComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
