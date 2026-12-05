@@ -1,27 +1,28 @@
 <header
   class="animate-slide-down h-[var(--header-height)] border-b border-stroke bg-blocks py-2 backdrop-blur-md"
 >
-  <div class="mx-auto flex w-full h-full max-w-layout items-center justify-between px-6">
+  <div
+    class="mx-auto flex h-full w-full max-w-layout items-center justify-between gap-2 px-4 lg:px-6"
+  >
     <a routerLink="/" class="transition-all duration-300 hover:opacity-80">
-      <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="w-48" />
+      <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="h-auto w-48" />
     </a>
 
     <app-pill-tabs class="hidden lg:block">
       @for (item of navItems; track item.route) {
-      <a
-        appPillTab
-        [pillActive]="rla.isActive"
-        [pillText]="item.label"
-        #rla="routerLinkActive"
-        [routerLink]="item.route"
-        routerLinkActive=""
-        [routerLinkActiveOptions]="{ exact: true }"
-        >{{ item.label }}</a
-      >
+        <a
+          appPillTab
+          [pillText]="item.label"
+          [routerLink]="item.route"
+          routerLinkActive=""
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ item.label }}
+        </a>
       }
     </app-pill-tabs>
 
-    <div class="flex w-48 justify-end">
+    <div class="flex w-48 justify-end gap-2">
       @if (isAuthenticated()) {
         <a
           routerLink="/profile"
@@ -43,6 +44,17 @@
           Войти
         </button>
       }
+
+      <button
+        type="button"
+        tuiButton
+        iconStart="/assets/icons/menu-burger.svg"
+        appearance="brand-icon"
+        class="block lg:hidden"
+        (click)="openDrawer()"
+      ></button>
     </div>
   </div>
 </header>
+
+<app-drawer [navItems]="navItems" />

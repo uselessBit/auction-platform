@@ -40,9 +40,7 @@
             <li class="chip">{{ currentLot.fuelType }}</li>
             <li class="chip">{{ currentLot.mileageKm | number: '1.0-0' }} км</li>
             <li class="chip">{{ currentLot.isCustomsCleared ? 'Растаможен' : 'Не растаможен' }}</li>
-          </ul>
 
-          <ul class="flex flex-wrap gap-1">
             <li class="chip chip--muted">{{ currentLot.damagePrimary }}</li>
             <li class="chip chip--muted">{{ currentLot.runAndDrive }}</li>
           </ul>
@@ -50,7 +48,7 @@
 
         @if (hasDateBlock()) {
           <div
-            class="mt-auto flex items-center justify-between rounded-2xl border border-stroke bg-blocks-second px-4 py-3"
+            class="lex-nowrap mt-auto flex items-center justify-between rounded-2xl border border-stroke bg-blocks-second px-4 py-3 sm:px-2 md:px-4"
           >
             <div>
               <div class="text-xs font-semibold opacity-50">
@@ -68,7 +66,7 @@
               </div>
             </div>
 
-            <div class="inline-flex items-center gap-2 pr-4 text-base font-semibold">
+            <div class="inline-flex items-center gap-2 text-base font-semibold md:pr-4">
               <tui-icon
                 [icon]="'/assets/icons/' + currentLot.status + '-date.svg'"
                 class="text-base"

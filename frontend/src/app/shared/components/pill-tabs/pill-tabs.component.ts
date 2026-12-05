@@ -1,65 +1,93 @@
 import {
+  afterNextRender,
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
   contentChildren,
-  effect,
+  DestroyRef,
+  ElementRef,
   inject,
   input,
-  PLATFORM_ID,
   signal,
+  viewChild,
 } from '@angular/core';
 import { PillTabDirective } from './pill-tab.directive';
-import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-pill-tabs',
-  imports: [],
   standalone: true,
   templateUrl: './pill-tabs.component.html',
-  styleUrl: './pill-tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
 export class PillTabsComponent {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly isVertical = input<boolean>(false);
 
   private readonly tabs = contentChildren(PillTabDirective);
-  private isInitialized = false;
-
-  protected readonly sliderPosition = signal({ left: 0, top: 0, width: 0, height: 0, opacity: 0 });
-  protected readonly isAnimated = signal<boolean>(false);
+  private readonly slider = viewChild.required<ElementRef<HTMLElement>>('slider');
+  private readonly resizeTick = signal(0);
+  private isAnimated = false;
 
   constructor() {
-    effect(
-      () => {
-        if (!this.isBrowser) {
+    afterNextRender(() => {
+      const observer = new ResizeObserver(() => this.resizeTick.update((v) => v + 1));
+      observer.observe(this.hostEl.nativeElement);
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+
+    afterRenderEffect({
+      earlyRead: () => {
+        this.resizeTick();
+        const activeTab = this.tabs().find((tab) => tab.isActive());
+
+        if (!activeTab) {
+          return null;
+        }
+
+        const el = activeTab.elementRef.nativeElement;
+        if (el.offsetWidth === 0 || el.offsetHeight === 0) {
+        }
+
+        return {
+          left: el.offsetLeft,
+          top: el.offsetTop,
+          width: el.offsetWidth,
+          height: el.offsetHeight,
+        };
+      },
+      write: (rectSignal) => {
+        const rect = rectSignal();
+        const sliderEl = this.slider().nativeElement;
+
+        if (rect === undefined) {
           return;
         }
 
-        const activeTab = this.tabs().find((tab) => tab.pillActive());
+        if (rect === null) {
+          sliderEl.style.opacity = '0';
+          return;
+        }
 
-        if (activeTab) {
-          const el = activeTab.elementRef.nativeElement;
-          this.sliderPosition.set({
-            left: el.offsetLeft,
-            top: el.offsetTop,
-            width: el.offsetWidth,
-            height: el.offsetHeight,
-            opacity: 1,
+        sliderEl.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+        sliderEl.style.width = `${rect.width}px`;
+        sliderEl.style.height = `${rect.height}px`;
+        sliderEl.style.opacity = '1';
+
+        if (!this.isAnimated) {
+          this.isAnimated = true;
+          requestAnimationFrame(() => {
+            sliderEl.classList.add(
+              'transition-[transform,width,height,opacity]',
+              'duration-300',
+              'ease-out',
+            );
           });
-
-          if (!this.isInitialized) {
-            this.isInitialized = true;
-            requestAnimationFrame(() => requestAnimationFrame(() => this.isAnimated.set(true)));
-          }
-        } else {
-          this.sliderPosition.update((prev) => ({ ...prev, opacity: 0 }));
         }
       },
-      { allowSignalWrites: true },
-    );
+    });
   }
 }
 

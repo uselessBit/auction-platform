@@ -5,13 +5,8 @@
   "
 >
   <div
-    class="pointer-events-none absolute rounded-lg bg-stroke"
-    [class]="isAnimated() ? 'transition-all duration-300 ease-in-out' : 'transition-none'"
-    [style.left.px]="sliderPosition().left"
-    [style.top.px]="sliderPosition().top"
-    [style.width.px]="sliderPosition().width"
-    [style.height.px]="sliderPosition().height"
-    [style.opacity]="sliderPosition().opacity"
+    #slider
+    class="pointer-events-none absolute left-0 top-0 rounded-lg bg-stroke opacity-0 will-change-transform"
   ></div>
 
   <ng-content />
