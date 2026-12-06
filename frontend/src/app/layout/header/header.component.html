@@ -22,7 +22,7 @@
       }
     </app-pill-tabs>
 
-    <div class="flex w-48 justify-end gap-2">
+    <div class="flex justify-end gap-2 lg:w-48">
       @if (isAuthenticated()) {
         <a
           routerLink="/profile"
@@ -50,7 +50,8 @@
         tuiButton
         iconStart="/assets/icons/menu-burger.svg"
         appearance="brand-icon"
-        class="block lg:hidden"
+        class="lg:hidden"
+        aria-label="Открыть меню"
         (click)="openDrawer()"
       ></button>
     </div>

@@ -7,14 +7,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { TuiButton, TuiIcon } from '@taiga-ui/core';
-import { PillTabDirective } from '../pill-tabs/pill-tab.directive';
-import { PillTabsComponent } from '../pill-tabs/pill-tabs.component';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NavItem } from '../../config/navigation.config';
+import { PILL_TABS } from '../pill-tabs/pill-tabs.component';
 
 @Component({
   selector: 'app-drawer',
-  imports: [TuiButton, PillTabDirective, PillTabsComponent, RouterLinkActive, RouterLink, TuiIcon],
+  imports: [TuiButton, RouterLinkActive, RouterLink, TuiIcon, PILL_TABS],
   standalone: true,
   templateUrl: './drawer.component.html',
   styleUrl: './drawer.component.scss',
@@ -40,7 +39,7 @@ export class DrawerComponent {
   }
 
   protected onAnimationEnd(event: AnimationEvent): void {
-    if (this.isClosing()) {
+    if (this.isClosing() && event.target === this.dialog().nativeElement) {
       this.dialog().nativeElement.close();
       this.isClosing.set(false);
     }

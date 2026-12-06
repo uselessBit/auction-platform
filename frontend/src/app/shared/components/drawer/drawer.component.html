@@ -10,7 +10,9 @@
     <div
       class="flex h-[var(--header-height)] items-center justify-between gap-2 border-b border-stroke bg-blocks px-4 py-2"
     >
-      <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="h-auto w-48" />
+      <a routerLink="/" class="transition-all duration-300 hover:opacity-80" (click)="close()">
+        <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="h-auto w-48" />
+      </a>
 
       <button
         type="button"
@@ -22,79 +24,119 @@
       ></button>
     </div>
 
-    <div class="mx-4 divide-y divide-stroke rounded-[2rem] border border-stroke bg-blocks">
-      <div class="flex items-center justify-between p-6">
-        <div class="flex gap-3">
-          <tui-icon
-            icon="/assets/icons/profile.svg"
-            class="size-16 rounded-lg border border-stroke bg-blocks-second"
-          />
+    <div class="flex flex-1 flex-col gap-4 overflow-y-auto">
+      <div
+        class="mx-4 divide-y divide-stroke overflow-hidden rounded-3xl border border-stroke bg-blocks"
+      >
+        <a
+          #profileRla="routerLinkActive"
+          routerLink="/profile/data"
+          class="flex items-center justify-between p-4 transition-colors duration-300 hover:bg-blocks-second"
+          (click)="close()"
+          routerLinkActive="text-accent bg-blocks-second"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <div class="flex gap-3">
+            <tui-icon
+              icon="/assets/icons/profile.svg"
+              class="size-16 rounded-lg border border-stroke bg-back/40"
+            />
 
-          <div class="flex flex-col justify-between">
-            <div class="text-base font-semibold">Иванов И.И.</div>
-            <div class="text-xs text-text/50">+375 (33) **-***-89</div>
-            <div class="text-xs font-semibold text-accent">
-              <tui-icon icon="/assets/icons/circle-small.svg" class="text-xs" /><span
-                >Верифицирован</span
-              >
+            <div class="flex flex-col justify-between">
+              <div class="text-lg font-semibold">Иванов И.И.</div>
+              <div class="text-xs text-text/50">+375 (33) **-***-89</div>
+              <div class="text-xs font-semibold text-accent">
+                <tui-icon icon="/assets/icons/circle-small.svg" class="text-xs" /><span
+                  >Верифицирован</span
+                >
+              </div>
             </div>
           </div>
-        </div>
 
-        <tui-icon icon="/assets/icons/arrow-right.svg" class="text-xs text-text/70" />
-      </div>
-
-      <div class="flex justify-between divide-x divide-stroke">
-        <div class="flex flex-1 items-center justify-between p-6">
-          <div class="text-xs font-semibold text-text/70">Мои торги</div>
-
-          <div
-            class="flex size-6 items-center justify-center rounded-lg border border-accent bg-accent-second text-xs font-semibold text-accent"
-          >
-            4
-          </div>
-        </div>
-
-        <div class="flex flex-1 items-center justify-between p-6">
-          <div class="text-xs font-semibold text-text/70">Избранное</div>
-
-          <div
-            class="flex size-6 items-center justify-center rounded-lg border border-stroke bg-blocks-second text-xs font-semibold text-text/50"
-          >
-            7
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <app-pill-tabs
-      [isVertical]="true"
-      class="mx-4 rounded-[2rem] border border-stroke bg-blocks p-6"
-    >
-      @for (item of navItems(); track item.route) {
-        <a
-          appPillTab
-          #tab="appPillTab"
-          [routerLink]="item.route"
-          routerLinkActive=""
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="justify-between gap-3 py-3"
-        >
-          <span class="flex flex-col gap-1">
-            <span class="text-sm font-semibold">{{ item.label }}</span>
-            <span class="font-normal text-text/70">{{ item.description }}</span>
-          </span>
-          @if (tab.isActive()) {
+          @if (profileRla.isActive) {
             <tui-icon icon="/assets/icons/active.svg" class="text-xs text-accent" />
           } @else {
             <tui-icon icon="/assets/icons/arrow-right.svg" class="text-xs text-text/70" />
           }
         </a>
-      }
-    </app-pill-tabs>
+
+        <div class="flex justify-between divide-x divide-stroke">
+          <a
+            #profileBids="routerLinkActive"
+            routerLink="/profile/bids"
+            class="flex flex-1 items-center justify-between p-4 transition-[background-color] duration-300 hover:bg-blocks-second"
+            (click)="close()"
+            routerLinkActive="bg-blocks-second"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <div class="text-xs font-semibold" [class]="profileBids.isActive ? 'text-accent':'text-text/70'">Мои торги</div>
+
+            <div
+              class="flex size-6 items-center justify-center rounded-lg border text-xs font-semibold"
+              [class]="
+                profileBids.isActive
+                  ? 'border-accent bg-accent-second text-accent'
+                  : 'border-stroke bg-blocks-second text-text/50'
+              "
+            >
+              4
+            </div>
+          </a>
+
+          <a
+            #profileFvr="routerLinkActive"
+            routerLink="/profile/favorites"
+            class="flex flex-1 items-center justify-between p-4  transition-[background-color] duration-300 hover:bg-blocks-second"
+            (click)="close()"
+            routerLinkActive="bg-blocks-second"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <div class="text-xs font-semibold" [class]="profileFvr.isActive ? 'text-accent':'text-text/70'">Избранное</div>
+
+            <div
+              class="flex size-6 items-center justify-center rounded-lg border text-xs font-semibold"
+              [class]="
+                profileFvr.isActive
+                  ? 'border-accent bg-accent-second text-accent'
+                  : 'border-stroke bg-blocks-second text-text/50'
+              "
+            >
+              7
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <app-pill-tabs
+        [isVertical]="true"
+        class="mx-4 overflow-hidden rounded-3xl border border-stroke bg-blocks p-4"
+      >
+        @for (item of navItems(); track item.route) {
+          <a
+            appPillTab
+            #tab="appPillTab"
+            [routerLink]="item.route"
+            routerLinkActive=""
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="justify-between gap-3 p-3"
+            (click)="close()"
+          >
+            <span class="flex flex-col gap-1">
+              <span class="text-sm font-semibold">{{ item.label }}</span>
+              <span class="font-normal text-text/70">{{ item.description }}</span>
+            </span>
+            @if (tab.isActive()) {
+              <tui-icon icon="/assets/icons/active.svg" class="text-xs text-accent" />
+            } @else {
+              <tui-icon icon="/assets/icons/arrow-right.svg" class="text-xs text-text/70" />
+            }
+          </a>
+        }
+      </app-pill-tabs>
+    </div>
 
     <div
-      class="absolute bottom-0 flex h-[var(--header-height)] w-full flex-col justify-center border-t border-stroke bg-blocks px-4 py-2 text-xs"
+      class="mt-auto flex h-[var(--header-height)] w-full shrink-0 flex-col justify-center border-t border-stroke bg-blocks px-4 py-2 text-xs"
     >
       <div class="text-text/70">Служба поддержки участников:</div>
       <div class="font-semibold">support&#64;secondrive.by • Ежедневно 09:00 - 21:00</div>
