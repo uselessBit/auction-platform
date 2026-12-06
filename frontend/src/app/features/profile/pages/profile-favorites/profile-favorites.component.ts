@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-favorites',
+  selector: 'app-profile-favorites',
   imports: [],
   standalone: true,
   templateUrl: './profile-favorites.component.html',

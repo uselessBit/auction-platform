@@ -9,11 +9,18 @@ export const profileRoutes: Routes = [
   {
     path: 'data',
     loadComponent: () =>
-      import('./data/profile-data.component').then((m) => m.ProfileDataComponent),
+      import('./pages/profile-data/profile-data.component').then((m) => m.ProfileDataComponent),
   },
   {
     path: 'favorites',
     loadComponent: () =>
-      import('./favorites/profile-favorites.component').then((m) => m.ProfileFavoritesComponent),
+      import('./pages/profile-favorites/profile-favorites.component').then(
+        (m) => m.ProfileFavoritesComponent,
+      ),
+  },
+  {
+    path: 'bids',
+    loadComponent: () =>
+      import('./pages/profile-bids/profile-bids.component').then((m) => m.ProfileBidsComponent),
   },
 ];

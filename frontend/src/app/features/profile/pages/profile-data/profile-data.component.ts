@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-data',
+  selector: 'app-profile-data',
   imports: [],
   standalone: true,
   templateUrl: './profile-data.component.html',
