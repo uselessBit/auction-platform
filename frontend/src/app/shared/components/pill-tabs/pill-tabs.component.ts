@@ -18,18 +18,21 @@ import { PillTabDirective } from './pill-tab.directive';
   standalone: true,
   templateUrl: './pill-tabs.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { class: 'block', '[style.--pill-radius]': "isFlat() ? '0px' : '0.5rem'" },
 })
 export class PillTabsComponent {
   private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly isVertical = input<boolean>(false);
-
   private readonly tabs = contentChildren(PillTabDirective);
   private readonly slider = viewChild.required<ElementRef<HTMLElement>>('slider');
+
+  readonly isVertical = input<boolean>(false);
+  readonly isFlat = input<boolean>(false);
+
   private readonly resizeTick = signal(0);
-  private isAnimated = false;
+
+  private isVisible = false;
 
   constructor() {
     afterNextRender(() => {
@@ -49,6 +52,7 @@ export class PillTabsComponent {
 
         const el = activeTab.elementRef.nativeElement;
         if (el.offsetWidth === 0 || el.offsetHeight === 0) {
+          return null;
         }
 
         return {
@@ -62,13 +66,15 @@ export class PillTabsComponent {
         const rect = rectSignal();
         const sliderEl = this.slider().nativeElement;
 
-        if (rect === undefined) {
+        if (!rect) {
+          sliderEl.style.opacity = '0';
+          this.isVisible = false;
           return;
         }
 
-        if (rect === null) {
-          sliderEl.style.opacity = '0';
-          return;
+        if (!this.isVisible) {
+          sliderEl.style.transition = 'none';
+          this.isVisible = true;
         }
 
         sliderEl.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
@@ -76,16 +82,9 @@ export class PillTabsComponent {
         sliderEl.style.height = `${rect.height}px`;
         sliderEl.style.opacity = '1';
 
-        if (!this.isAnimated) {
-          this.isAnimated = true;
-          requestAnimationFrame(() => {
-            sliderEl.classList.add(
-              'transition-[transform,width,height,opacity]',
-              'duration-300',
-              'ease-out',
-            );
-          });
-        }
+        requestAnimationFrame(() => {
+          sliderEl.style.transition = '';
+        });
       },
     });
   }

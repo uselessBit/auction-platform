@@ -8,7 +8,7 @@ import { RouterLinkActive } from '@angular/router';
   standalone: true,
   host: {
     class:
-      'z-10 flex items-center rounded-lg px-4 py-2 text-xs text-text/70 transition-colors duration-300 ease-out hover:bg-stroke/30 hover:text-text active:bg-stroke/50',
+      'z-10 flex items-center rounded-[var(--pill-radius,0.5rem)] px-4 py-2 text-xs text-text/70 transition-colors duration-300 ease-out hover:bg-stroke/30 hover:text-text active:bg-stroke/50',
     '[class.!text-accent]': 'isActive()',
     '[class.font-semibold]': 'isActive()',
     '[class]':
