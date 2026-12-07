@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-4">
   <div class="flex items-end justify-between">
     <div class="flex flex-col gap-1">
-      <h2 class="text-2xl font-bold">Как штатные эксперты проверяют каждый лот</h2>
+      <h2 class="section-title">Как штатные эксперты проверяют каждый лот</h2>
 
       <p class="text-xs text-text/70">
         Обязательный протокол технической и юридической дефектовки перед допуском автомобиля в
@@ -12,9 +12,7 @@
     <div class="chip">Продажа строго в состоянии «Как есть»</div>
   </div>
 
-  <div
-    class="grid grid-cols-4 divide-x divide-stroke rounded-[2rem] bg-blocks outline outline-1 outline-stroke"
-  >
+  <div class="card grid grid-cols-4 divide-x divide-stroke">
     @for (ins of inspectionItems; track ins.step) {
       <div class="relative flex flex-1 flex-col gap-1 p-6">
         <div class="flex items-center justify-between">

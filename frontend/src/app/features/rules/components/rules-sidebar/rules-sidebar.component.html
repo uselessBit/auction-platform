@@ -1,7 +1,5 @@
 <aside class="flex flex-col gap-6">
-  <section
-    class="flex flex-col gap-2 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
-  >
+  <section class="card card--padded flex flex-col gap-2">
     <h2 class="font-semibold">Содержание регламента</h2>
 
     <app-pill-tabs [isVertical]="true">
@@ -21,9 +19,7 @@
     </app-pill-tabs>
   </section>
 
-  <section
-    class="flex flex-col gap-2 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
-  >
+  <section class="card card--padded flex flex-col gap-2">
     <div class="flex items-center justify-between">
       <h2 class="font-semibold">Правовые документы</h2>
 
@@ -35,7 +31,7 @@
         [href]="doc.url"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center justify-between gap-1 rounded-lg bg-blocks-second px-3 py-2 text-xs outline outline-1 outline-stroke transition-[background-color,opacity] duration-300 ease-out hover:bg-stroke active:opacity-90"
+        class="surface-inner flex items-center justify-between gap-1 px-3 py-2 text-xs transition-[background-color,opacity] duration-300 ease-out hover:bg-stroke active:opacity-90"
       >
         <div class="flex min-w-0 flex-1 items-center gap-2">
           <tui-icon [icon]="doc.icon" class="shrink-0 text-xs text-accent" />

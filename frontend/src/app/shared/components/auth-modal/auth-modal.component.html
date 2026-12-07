@@ -14,7 +14,7 @@
   @if (isOpen()) {
     @for (currentMode of [mode()]; track currentMode) {
       <div
-        class="dialog-stage relative flex flex-col gap-4 rounded-[2rem] border border-stroke bg-blocks p-6"
+        class="card card--padded dialog-stage relative flex flex-col gap-4"
         [class.is-switching]="isSwitching()"
         (animationend)="onStageAnimationEnd($event)"
       >

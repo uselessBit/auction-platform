@@ -1,19 +1,41 @@
-.chip {
-  @apply whitespace-nowrap rounded-lg border border-solid border-stroke bg-blocks-second px-2 py-1 text-xs backdrop-blur-sm;
-
-  &--muted {
-    @apply opacity-50;
+@layer components {
+  .page-container {
+    @apply mx-auto my-4 w-full max-w-layout px-4 md:my-6 md:px-6;
   }
 
-  &--active {
-    @apply border-active bg-active-back text-active;
+  .card {
+    @apply rounded-3xl bg-blocks outline outline-1 outline-stroke lg:rounded-[2rem];
+
+    &--padded {
+      @apply p-4 lg:p-6;
+    }
   }
 
-  &--accent {
-    @apply border-accent bg-accent-second text-accent;
+  .surface-inner {
+    @apply rounded-lg border border-stroke bg-blocks-second;
   }
 
-  &--cancelled {
-    @apply border-cancelled bg-cancelled-back text-cancelled;
+  .section-title {
+    @apply text-xl font-bold md:text-2xl;
+  }
+
+  .chip {
+    @apply whitespace-nowrap rounded-lg border border-solid border-stroke bg-blocks-second px-2 py-1 text-xs backdrop-blur-sm;
+
+    &--muted {
+      @apply opacity-50;
+    }
+
+    &--active {
+      @apply border-active bg-active-back text-active;
+    }
+
+    &--accent {
+      @apply border-accent bg-accent-second text-accent;
+    }
+
+    &--cancelled {
+      @apply border-cancelled bg-cancelled-back text-cancelled;
+    }
   }
 }

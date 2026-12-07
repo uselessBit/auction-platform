@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-4">
   <div class="flex items-end justify-between">
     <div class="flex flex-col gap-1">
-      <h2 class="text-2xl font-bold">Откуда поступают автомобили на торги</h2>
+      <h2 class="section-title">Откуда поступают автомобили на торги</h2>
 
       <p class="text-xs text-text/70">
         Размещение лотов от физических лиц закрыто - все автомобили выставляются напрямую
@@ -14,9 +14,7 @@
 
   <div class="flex justify-between gap-6">
     @for (supplier of suppliers; track supplier.title) {
-      <div
-        class="relative flex flex-1 flex-col gap-3 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
-      >
+      <div class="card card--padded relative flex flex-1 flex-col gap-3">
         <div class="flex justify-between">
           <div class="chip chip--accent inline-flex items-center gap-1 font-semibold">
             <tui-icon [icon]="supplier.badgeIcon" class="text-xs" /> {{ supplier.badgeLabel }}

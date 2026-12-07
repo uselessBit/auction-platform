@@ -1,4 +1,4 @@
-<article class="flex flex-col rounded-3xl lg:rounded-[2rem] overflow-hidden bg-blocks outline outline-1 outline-stroke">
+<article class="card flex flex-col overflow-hidden">
   @if (canBid()) {
     <app-lot-bid-form [lot]="lot()" (bidRequested)="onBidRequested($event)" />
   } @else if (blockedStatus(); as status) {

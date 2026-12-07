@@ -1,7 +1,7 @@
 <section class="flex flex-col gap-4">
   <div class="flex items-end justify-between">
     <div class="flex flex-col gap-1">
-      <h2 class="text-2xl font-bold">Площадки хранения и личного осмотра</h2>
+      <h2 class="section-title">Площадки хранения и личного осмотра</h2>
 
       <p class="text-xs text-text/70">
         Вы можете бесплатно осмотреть любой активный лот вживую со своим автоподборщиком до
@@ -13,9 +13,7 @@
   </div>
 
   <div class="grid w-full grid-flow-row grid-cols-5 gap-6">
-    <div
-      class="col-span-2 flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
-    >
+    <div class="card card--padded col-span-2 flex flex-col gap-4">
       <app-pill-tabs>
         @for (city of terminalsList; track city.key) {
           <button
@@ -42,9 +40,7 @@
 
       <h3 class="text-lg font-semibold">{{ activeTerminal().address }}</h3>
 
-      <div
-        class="grid grid-cols-2 divide-x divide-stroke rounded-lg bg-blocks-second px-4 py-3 text-xs outline outline-1 outline-stroke"
-      >
+      <div class="surface-inner grid grid-cols-2 divide-x divide-stroke px-4 py-3 text-xs">
         <div class="pr-4">
           <div class="text-text/70">График осмотра</div>
           <div class="font-semibold">{{ activeTerminal().workingHours }}</div>
@@ -78,9 +74,7 @@
       </div>
     </div>
 
-    <div
-      class="col-span-3 flex flex-col gap-4 rounded-[2rem] bg-blocks p-6 outline outline-1 outline-stroke"
-    >
+    <div class="card card--padded col-span-3 flex flex-col gap-4">
       <div class="flex items-start justify-between">
         <div class="flex flex-col">
           <h2 class="text-base font-bold">{{ activeTerminal().terminalHeader }}</h2>
@@ -93,9 +87,7 @@
         <div class="chip">{{ activeTerminal().securityBadge }}</div>
       </div>
 
-      <div
-        class="overflow-hidden rounded-lg bg-blocks-second text-xs outline outline-1 outline-stroke"
-      >
+      <div class="surface-inner overflow-hidden text-xs">
         <div
           class="relative aspect-[696/200] w-full select-none overflow-hidden border-b border-stroke bg-back"
         >
