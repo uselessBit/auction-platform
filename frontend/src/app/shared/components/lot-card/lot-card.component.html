@@ -1,7 +1,7 @@
 @if (lot(); as currentLot) {
   <a [routerLink]="['/lots', currentLot.id]" class="animate-slide-up block h-full">
     <article
-      class="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-blocks outline outline-1 outline-stroke transition-all duration-300 ease-out hover:-translate-y-1"
+      class="group flex h-full flex-col overflow-hidden rounded-3xl bg-blocks outline outline-1 outline-stroke transition-all duration-300 ease-out hover:-translate-y-1 lg:rounded-[2rem]"
     >
       <div class="relative aspect-[4/3] w-full overflow-hidden">
         <img
@@ -23,7 +23,7 @@
         />
       </div>
 
-      <div class="flex flex-1 flex-col gap-2 p-4">
+      <div class="flex flex-1 flex-col gap-2 p-3 lg:p-4">
         <div>
           <h3 class="truncate text-xs opacity-50">Лот № {{ currentLot.id }}</h3>
           <h2
@@ -48,7 +48,7 @@
 
         @if (hasDateBlock()) {
           <div
-            class="flex-nowrap mt-auto flex items-center justify-between rounded-2xl border border-stroke bg-blocks-second px-4 py-3 sm:px-2 md:px-4"
+            class="mt-auto flex flex-nowrap items-center justify-between rounded-xl border border-stroke bg-blocks-second px-4 py-3 md:rounded-2xl"
           >
             <div>
               <div class="text-xs font-semibold opacity-50">
@@ -84,7 +84,7 @@
           </div>
         } @else {
           <div
-            class="mt-auto flex flex-col items-center justify-center rounded-2xl border border-stroke bg-blocks-second px-4 py-3"
+            class="mt-auto flex flex-col items-center justify-center rounded-xl border border-stroke bg-blocks-second px-4 py-3 md:rounded-2xl"
           >
             <div class="text-xs font-semibold opacity-50">{{ statusConfig()?.priceLabel }}</div>
 
