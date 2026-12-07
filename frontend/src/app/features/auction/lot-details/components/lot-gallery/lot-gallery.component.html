@@ -1,5 +1,5 @@
 <article
-  class="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-solid border-stroke"
+  class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-solid border-stroke lg:rounded-[2rem]"
 >
   <div
     class="flex h-full w-full transition-transform duration-300 ease-out"
@@ -18,10 +18,10 @@
     }
   </div>
 
-  <div class="pointer-events-none absolute left-6 top-6 flex gap-2">
+  <div class="pointer-events-none absolute left-4 top-4 flex gap-2 lg:left-6 lg:top-6">
     <app-lot-status-badge [status]="lot().status"></app-lot-status-badge>
 
-    <div class="relative flex items-center justify-center">
+    <div class="relative hidden items-center justify-center md:flex">
       <div class="chip pointer-events-auto flex gap-1 font-semibold">
         <span>VIN:</span>
 
@@ -54,7 +54,7 @@
     </div>
   </div>
 
-  <div class="pointer-events-none absolute right-4 top-4 flex gap-4">
+  <div class="pointer-events-none absolute right-2 top-2 flex gap-2 lg:gap-4 lg:right-4 lg:top-4">
     <button
       tuiButton
       appearance="brand-rounded"
@@ -87,7 +87,7 @@
 
   @if (lot().images.length > 1) {
     <div
-      class="pointer-events-none absolute inset-y-0 flex w-full items-center justify-between px-6"
+      class="pointer-events-none absolute inset-y-0 flex w-full items-center justify-between px-4 lg:px-6"
     >
       <button
         tuiButton
@@ -112,19 +112,23 @@
       ></button>
     </div>
 
-    <div class="chip absolute left-1/2 top-6 w-14 -translate-x-1/2 text-center font-semibold">
+    <div
+      class="chip absolute left-1/2 top-4 w-14 -translate-x-1/2 text-center font-semibold lg:top-6"
+    >
       {{ index() + 1 }}/{{ lot().images.length }}
     </div>
   }
 
   <div
-    class="pointer-events-none absolute bottom-0 left-0 flex w-full flex-col gap-2 bg-gradient-to-t from-back via-back/70 to-transparent p-6 pt-20"
+    class="pointer-events-none absolute bottom-0 left-0 flex w-full flex-col gap-2 bg-gradient-to-t from-back via-back/70 to-transparent p-4 lg:p-6 pt-20"
   >
-    <h1 class="pointer-events-auto w-fit text-5xl font-bold">
+    <h1
+      class="xs:text-3xl pointer-events-auto w-fit text-2xl font-bold sm:text-4xl xl:text-5xl"
+    >
       {{ lot().brand }} {{ lot().model }}, {{ lot().year }}
     </h1>
 
-    <div class="pointer-events-auto flex flex-col gap-1">
+    <div class="pointer-events-auto hidden flex-col gap-1 sm:flex">
       <ul class="flex flex-wrap gap-1">
         <li class="chip">{{ lot().engine }}</li>
         <li class="chip">{{ lot().fuelType }}</li>

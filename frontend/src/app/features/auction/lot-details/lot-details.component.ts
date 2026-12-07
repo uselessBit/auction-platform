@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { LotSpecsComponent } from './components/lot-specs/lot-specs.component';
 import { LotsService } from '../../../core/services/lots.service';
 import { AsyncPipe } from '@angular/common';
@@ -11,6 +11,20 @@ import { LotBidsListComponent } from './components/lot-bids-list/lot-bids-list.c
 import { LotBidPanelComponent } from './components/lot-bid-panel/lot-bid-panel.component';
 import { BID_HISTORY_STATUSES, BlockedBidStatus } from '../../../core/models/lot.model';
 import { AuthModalService } from '../../../core/services/auth-modal.service';
+import { PILL_TABS } from '../../../shared/components/pill-tabs/pill-tabs.component';
+
+type NavItemKey = 'bids' | 'vin' | 'charts';
+
+interface NavItem {
+  readonly key: NavItemKey;
+  readonly label: string;
+}
+
+const NAV_ITEMS: readonly NavItem[] = [
+  { key: 'bids', label: 'Торги' },
+  { key: 'vin', label: 'Авто и VIN' },
+  { key: 'charts', label: 'График' },
+];
 
 @Component({
   selector: 'app-lot-details',
@@ -22,6 +36,7 @@ import { AuthModalService } from '../../../core/services/auth-modal.service';
     LotBidSummaryComponent,
     LotBidsListComponent,
     LotBidPanelComponent,
+    PILL_TABS,
   ],
   standalone: true,
   templateUrl: './lot-details.component.html',
@@ -38,6 +53,9 @@ export class LotDetailsComponent {
     switchMap((id) => this.lotsService.getLotById(id)),
   );
   protected readonly bidHistoryStatuses = BID_HISTORY_STATUSES;
+  protected readonly navItems: readonly NavItem[] = NAV_ITEMS;
+
+  protected readonly selectedItem = signal<NavItemKey>('bids');
 
   protected onBidSubmit(amount: number): void {
     console.info('Ставка подтверждена:', amount);
