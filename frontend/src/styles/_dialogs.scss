@@ -36,6 +36,11 @@ dialog[open] {
     animation: slide-right-in 0.35s var(--ease-out-expo);
   }
 
+  .slide-right {
+    will-change: transform;
+    animation: slide-from-right-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   &.is-closing {
     animation: backdrop-fade-out 0.22s var(--ease-in-quad) forwards;
 
@@ -61,6 +66,11 @@ dialog[open] {
 
     .viewer-right {
       animation: slide-right-out 0.22s var(--ease-in-quad) forwards;
+    }
+
+    .slide-right {
+      will-change: transform;
+      animation: slide-from-right-out 0.22s var(--ease-in-quad) forwards;
     }
   }
 }

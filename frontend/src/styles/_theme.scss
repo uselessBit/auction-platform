@@ -11,6 +11,7 @@ body:has(dialog[open]) {
 
 @layer base {
   html {
+    scrollbar-gutter: stable;
     @apply scroll-smooth;
   }
 

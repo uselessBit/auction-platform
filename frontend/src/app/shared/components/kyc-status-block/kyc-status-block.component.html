@@ -1,0 +1,7 @@
+<div
+  class="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs"
+  [class]="kycStatus().blockClass"
+>
+  <tui-icon icon="/assets/icons/info.svg" class="text-xs" />
+  <span>{{ kycStatus().label }}</span>
+</div>
