@@ -1,0 +1,167 @@
+@let user = currentUser();
+@let status = verificationStatus();
+
+<app-drawer>
+  <div class="relative flex h-full flex-col gap-4">
+    <div
+      class="flex h-[var(--header-height)] items-center justify-between gap-2 border-b border-stroke bg-blocks px-4 py-2"
+    >
+      <a routerLink="/" class="transition-all duration-300 hover:opacity-80" (click)="close()">
+        <img src="/assets/images/logo.webp" alt="Логотип SeconDrive" class="h-auto w-48" />
+      </a>
+
+      <button
+        type="button"
+        tuiButton
+        appearance="brand-icon"
+        iconStart="/assets/icons/x.svg"
+        (click)="close()"
+        aria-label="Закрыть"
+      ></button>
+    </div>
+
+    <div class="mx-4 flex flex-1 flex-col gap-4 overflow-y-auto">
+      @if (user && status) {
+        <div
+          class="divide-y divide-stroke overflow-hidden rounded-3xl border border-stroke bg-blocks"
+        >
+          <a
+            #profileRla="routerLinkActive"
+            routerLink="/profile/data"
+            class="block p-4 transition-colors duration-300 hover:bg-blocks-second"
+            (click)="close()"
+            routerLinkActive="text-accent bg-blocks-second"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <app-user-card [user]="user" [verificationStatus]="status">
+              @if (profileRla.isActive) {
+                <tui-icon icon="/assets/icons/active.svg" class="text-xs text-accent" />
+              } @else {
+                <tui-icon icon="/assets/icons/arrow-right.svg" class="text-xs text-text/70" />
+              }
+            </app-user-card>
+          </a>
+
+          <div class="flex justify-between divide-x divide-stroke">
+            <a
+              #profileBids="routerLinkActive"
+              routerLink="/profile/bids"
+              class="flex flex-1 items-center justify-between p-4 transition-[background-color] duration-300 hover:bg-blocks-second"
+              (click)="close()"
+              routerLinkActive="bg-blocks-second"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <div
+                class="text-xs font-semibold transition-colors duration-300"
+                [class]="profileBids.isActive ? 'text-accent' : 'text-text/70'"
+              >
+                Мои торги
+              </div>
+
+              <div
+                class="flex size-6 items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-300"
+                [class]="
+                  profileBids.isActive
+                    ? 'border-accent bg-accent-second text-accent'
+                    : 'border-stroke bg-blocks-second text-text/50'
+                "
+              >
+                4
+              </div>
+            </a>
+
+            <a
+              #profileFvr="routerLinkActive"
+              routerLink="/profile/favorites"
+              class="flex flex-1 items-center justify-between p-4 transition-[background-color] duration-300 hover:bg-blocks-second"
+              (click)="close()"
+              routerLinkActive="bg-blocks-second"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
+              <div
+                class="text-xs font-semibold transition-colors duration-300"
+                [class]="profileFvr.isActive ? 'text-accent' : 'text-text/70'"
+              >
+                Избранное
+              </div>
+
+              <div
+                class="flex size-6 items-center justify-center rounded-lg border text-xs font-semibold transition-colors duration-300"
+                [class]="
+                  profileFvr.isActive
+                    ? 'border-accent bg-accent-second text-accent'
+                    : 'border-stroke bg-blocks-second text-text/50'
+                "
+              >
+                7
+              </div>
+            </a>
+          </div>
+        </div>
+      } @else {
+        <div class="flex flex-col gap-4 rounded-3xl border border-stroke bg-blocks p-4">
+          <div class="flex gap-4">
+            <tui-icon
+              icon="/assets/icons/lock.svg"
+              class="shrink-0 self-start rounded-lg border border-accent bg-accent-second p-5 text-base text-accent"
+            />
+
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between gap-2">
+                <h2 class="text-base font-semibold">Требуется авторизация</h2>
+              </div>
+              <p class="text-xs opacity-70">
+                Войдите в аккаунт, чтобы увидеть полный VIN-код автомобиля и делать ставки
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            tuiButton
+            appearance="brand"
+            iconEnd="/assets/icons/arrow-small-right.svg"
+            class="brand-icon-shift"
+            (click)="openDialog()"
+          >
+            Войти / Регистрация
+          </button>
+        </div>
+      }
+
+      <app-pill-tabs
+        [isVertical]="true"
+        class="overflow-hidden rounded-3xl border border-stroke bg-blocks p-4"
+      >
+        @for (item of navItems(); track item.route) {
+          <a
+            appPillTab
+            #tab="appPillTab"
+            [routerLink]="item.route"
+            routerLinkActive=""
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="justify-between gap-3 p-3"
+            (click)="close()"
+          >
+            <span class="flex flex-col gap-1">
+              <span class="text-sm font-semibold">{{ item.label }}</span>
+              <span class="font-normal text-text/70">{{ item.description }}</span>
+            </span>
+            @if (tab.isActive()) {
+              <tui-icon icon="/assets/icons/active.svg" class="text-xs text-accent" />
+            } @else {
+              <tui-icon icon="/assets/icons/arrow-right.svg" class="text-xs text-text/70" />
+            }
+          </a>
+        }
+      </app-pill-tabs>
+    </div>
+
+    <div
+      class="mt-auto flex h-[var(--header-height)] w-full shrink-0 flex-col justify-center border-t border-stroke bg-blocks px-4 py-2 text-xs"
+    >
+      <div class="text-text/70">Служба поддержки участников:</div>
+      <div class="font-semibold">support&#64;secondrive.by • Ежедневно 09:00 - 21:00</div>
+    </div>
+  </div>
+</app-drawer>

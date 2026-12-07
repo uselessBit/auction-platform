@@ -52,10 +52,10 @@
         appearance="brand-icon"
         class="lg:hidden"
         aria-label="Открыть меню"
-        (click)="openDrawer()"
+        (click)="openMobileMenu()"
       ></button>
     </div>
   </div>
 </header>
 
-<app-drawer [navItems]="navItems" />
+<app-header-mobile-menu [navItems]="navItems" />
