@@ -4,7 +4,7 @@
   }
 
   .card {
-    @apply rounded-3xl bg-blocks outline outline-1 outline-stroke lg:rounded-[2rem];
+    @apply rounded-3xl border border-stroke bg-blocks lg:rounded-[2rem];
 
     &--padded {
       @apply p-4 lg:p-6;
