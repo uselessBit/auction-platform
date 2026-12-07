@@ -7,7 +7,7 @@ import {
   LoginPayload,
   RegisterPayload,
   UpdateContactPayload,
-  User,
+  User, UserVerificationStatus,
   VerificationChannel,
   VerifyCodesError,
   VerifyCodesPayload,
@@ -28,7 +28,18 @@ export class AuthService {
 
   private readonly _currentUser = signal<User | null>(this.restoreUser());
   readonly currentUser = this._currentUser.asReadonly();
+
   readonly isAuthenticated = computed(() => !!this.currentUser());
+  readonly verificationStatus = computed<UserVerificationStatus | null>(() => {
+    const user = this.currentUser();
+    if (!user) {
+      return null;
+    }
+    if (!user.isPhoneVerified || !user.isEmailVerified) {
+      return 'contacts_unverified';
+    }
+    return user.kycStatus;
+  });
 
   private readonly users: User[] = [...MOCK_USERS];
 
