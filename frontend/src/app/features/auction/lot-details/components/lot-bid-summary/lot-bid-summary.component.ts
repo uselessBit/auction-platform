@@ -16,7 +16,7 @@ import { MaskPipe } from '../../../../../shared/pipes/mask.pipe';
 import { FinanceService } from '../../../../../core/services/finance.service';
 import { resolveBidStatus } from '../../utils/bid-status.util';
 import { LotAuctionRulesComponent } from '../lot-auction-rules/lot-auction-rules.component';
-import { LOT_STATUS_CONFIG, LotStatusConfig } from '../../../../../shared/config/lot-status.config';
+import { LOT_STATUS_CONFIG } from '../../../../../shared/config/lot-status.config';
 
 @Component({
   selector: 'app-lot-bid-summary',
