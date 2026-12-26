@@ -1,155 +1,148 @@
-# SeconDrive.by - Платформа онлайн-аукционов автомобилей (B2B / B2C)
+<div align="center">
 
-![Angular](https://img.shields.io/badge/Angular-Standalone_%7C_Signals-DD0031?style=flat-square&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x_(Strict)-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![SSR](https://img.shields.io/badge/SSR_%26_Hydration-%40angular%2Fssr-00BC7D?style=flat-square)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Taiga UI](https://img.shields.io/badge/Taiga_UI-v5.32-FF7043?style=flat-square)
-![RxJS](https://img.shields.io/badge/RxJS-7.8-B7178C?style=flat-square&logo=reactivex&logoColor=white)
+# SeconDrive.by (Auction Platform)
 
-Современная веб-платформа прямых электронных торгов аварийными, страховыми и лизинговыми автомобилями в Республике Беларусь (расчеты в `BYN`).
+**English** · [Русский](./README.ru.md)
 
-Проект спроектирован с фокусом на строгую реактивную архитектуру (`ChangeDetectionStrategy.OnPush` + Angular Signals + RxJS), модульную декомпозицию, 60 FPS GPU-анимации и полноценную поддержку Server-Side Rendering (SSR) с неразрушающей гидратацией.
+<br />
 
-> **Статус монорепозитория:** Клиентское приложение (`frontend/`) активно разрабатывается и полностью работоспособно на базе реактивного mock-слоя (`RxJS` с имитацией сетевых задержек, очередей авторизации и банковских холдов). Директории `backend/` (Go), `api/` (OpenAPI) и `deployments/` (Docker Compose) заложены под серверный контур.
+[![Angular](https://img.shields.io/badge/Angular_21-18181B?style=for-the-badge&logo=angular&logoColor=DD0031)](https://angular.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript_5.9-18181B?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![Angular SSR](https://img.shields.io/badge/Angular_SSR-18181B?style=for-the-badge&logo=angular&logoColor=00BC7D)](https://angular.dev/guide/ssr)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_3.4-18181B?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
+[![Taiga UI](https://img.shields.io/badge/Taiga_UI_v5-18181B?style=for-the-badge&logoColor=FF7043)](https://taiga-ui.dev/)
+[![RxJS](https://img.shields.io/badge/RxJS_7.8-18181B?style=for-the-badge&logo=reactivex&logoColor=B7178C)](https://rxjs.dev/)
+[![Go](https://img.shields.io/badge/Go_Backend-18181B?style=for-the-badge&logo=go&logoColor=00ADD8)](https://go.dev/)
+
+</div>
 
 ---
 
-## Превью интерфейса
+B2B/B2C online car auction platform for salvage, insurance, and leasing vehicles in Belarus (settlements in `BYN`).
 
-![Карточка активного лота и живые ставки](frontend/docs/screenshots/lot-active-bidding.png)
+> **Monorepo status:** The Angular SSR frontend (`frontend/`) is in active development and works end-to-end on top of a reactive RxJS mock layer (simulated network latency, auth token refresh queue, and deposit holds). `backend/` (Go), `api/` (OpenAPI), and `deployments/` (Docker Compose) are prepared for the server layer.
 
-| Каталог активных торгов (`/catalog`) | 4-шаговый контроль допуска к ставкам (`/lots/:id`) |
+---
+
+## Screenshots
+
+<p align="center">
+  <img src="frontend/docs/screenshots/lot-active-bidding.png" alt="Active lot and live bidding" width="100%" />
+</p>
+
+| Active Catalog (`/catalog`) | 4-Step Bid Access Control (`/lots/:id`) |
 | :---: | :---: |
-| ![Каталог активных лотов](frontend/docs/screenshots/catalog.png) | ![Контроль допуска и маскирование VIN](frontend/docs/screenshots/lot-access-control.png) |
+| ![Active catalog](frontend/docs/screenshots/catalog.png) | ![Bid access control and VIN masking](frontend/docs/screenshots/lot-access-control.png) |
 
-| О платформе и кейс сделки (`/about`) | Регламент, KYC и жизненный цикл лота (`/rules`) |
+| About & Deal Breakdown (`/about`) | Rules, KYC & Hold Calculator (`/rules`) |
 | :---: | :---: |
-| ![О платформе SeconDrive.by](frontend/docs/screenshots/about.png) | ![Правила и статусы торгов](frontend/docs/screenshots/rules.png) |
+| ![About SeconDrive.by](frontend/docs/screenshots/about.png) | ![Auction rules and lot lifecycle](frontend/docs/screenshots/rules.png) |
 
 ---
 
-## Реализованная функциональность
+## Implemented Features
 
-### 1. Аукционный движок и карточка лота (`/lots/:id`)
-- **5 системных состояний лота (`LotStatus`):** `upcoming` (анонс и пре-инспекция), `active` (живые торги), `finished` (определение победителя), `sold` (выдан покупателю), `cancelled` (снят с торгов).
-- **4-ступенчатый контроль допуска к ставкам (`LotBidBlockedComponent`):** динамическое отображение текущего шага участника (Авторизация -> Верификация SMS/Email -> Паспортный KYC -> Заморозка 10% гарантийного депозита `pre_auth`) с маскированием VIN-кода для гостей.
-- **Панель ставок (`LotBidFormComponent`):** быстрые кнопки повышения (`+1`, `+2`, `+5`, `+10` шагов), кастомный ввод суммы с валидацией минимального шага, модальное подтверждение ставки и реактивный пересчет таймера.
-- **Интерактивная HD-галерея:** навигация по ракурсам, полноэкранный просмотр с зумом и перетаскиванием.
+### 1. Auction Engine & Lot Page (`/lots/:id`)
+- **5 lot states (`LotStatus`):** `upcoming`, `active`, `finished`, `sold`, and `cancelled`.
+- **4-step bid access control (`LotBidBlockedComponent`):** guides users through Auth -> SMS/Email verification -> Passport KYC -> 10% security deposit hold (`pre_auth`), with VIN masking for guests.
+- **Bidding panel (`LotBidFormComponent`):** quick increment buttons (`+1`, `+2`, `+5`, `+10` steps), custom bid input with minimum step validation, confirmation modal, and reactive countdown timer.
+- **HD gallery:** angle navigation and fullscreen viewer with zoom and pan.
 
-### 2. Многошаговая авторизация, KYC и безопасность
-- **Многорежимное модальное окно (`AuthModalComponent`):** вход, регистрация с проверкой силы пароля и форматированием телефона `+375`, двухканальное подтверждение контактов (`SMS` + `Email` коды с таймером повторной отправки) и транзитная анкета верификации документов РБ (паспорт, ID-карта, ВНЖ).
-- **Функциональный `authInterceptor` с защитой от Race Condition:** автоматическая подстановка `Bearer`-токена, перехват `401 Unauthorized` и постановка параллельных запросов в очередь на базе `BehaviorSubject` (`filter` + `take(1)` + `switchMap`) до завершения `refreshToken()`.
+### 2. Multi-Step Auth, KYC & Security
+- **Auth modal (`AuthModalComponent`):** sign-in, sign-up with password strength check and `+375` phone formatting, two-channel contact verification (`SMS` + `Email` codes with resend timer), and Belarus ID/passport KYC form.
+- **Race-condition-safe `authInterceptor`:** attaches `Bearer` tokens, intercepts `401 Unauthorized`, and queues parallel requests via `BehaviorSubject` (`filter` + `take(1)` + `switchMap`) while `refreshToken()` completes.
 
-### 3. Каталог, информационная экосистема и UI-компоненты
-- **Активные (`/catalog`) и завершенные (`/catalog/ended`) торги** с изолированными таймерами обратного отсчета на каждую карточку.
-- **Страница «О компании» (`/about`):** динамический кейс расчета чистой выгоды лота поверх потока `LotsService`, протокол дефектовки и интерактивная векторная карта терминалов осмотра (Минск, Гродно, Брест) с переключением на сигналах.
-- **Страница «Правила торгов» (`/rules`):**
-  - Липкое оглавление (`Scroll-Spy`) на базе SSR-безопасного `IntersectionObserver` (`afterNextRender` + очистка через `DestroyRef`) и скачиваемые нормативные PDF-документы.
-  - Интерактивная Master-Detail схема жизненного цикла лота.
-  - Нелинейный калькулятор 10% гарантийного холда на связке `TuiSlider` (`TuiKeySteps`) + `FormControl` + `toSignal()` + `computed()`.
-  - Интерактивный FAQ-аккордеон без сдвигов макета (Zero Layout Shift).
-- **Переиспользуемый 2D-компонент `PillTabsComponent`:** составной компонент (`contentChildren` + атрибутная директива `PillTabDirective`) с плавным перетеканием ползунка по осям `X` и `Y` и защитой от первичного скачка анимации при гидратации и ленивой загрузке маршрутов.
+### 3. Catalog, Info Pages & UI Kit
+- **Active (`/catalog`) and ended (`/catalog/ended`) auctions** with per-card isolated countdown timers (`providers: [LotTimerService]`).
+- **About page (`/about`):** deal profit breakdown powered by `LotsService`, inspection checklist, and interactive terminal map (Minsk, Grodno, Brest).
+- **Rules page (`/rules`):** SSR-safe sticky `Scroll-Spy` TOC (`IntersectionObserver` + `afterNextRender`), downloadable PDF docs, interactive lot lifecycle diagram, non-linear 10% deposit hold calculator (`TuiSlider` + `toSignal()` + `computed()`), and FAQ accordion.
+- **Reusable `PillTabsComponent`:** 2D animated pill indicator (`contentChildren` + `PillTabDirective`) with hydration-safe initial positioning.
 
 ---
 
-## Ключевые инженерные решения (Angular)
+## Architecture Highlights
 
-- **100% Standalone & `ChangeDetectionStrategy.OnPush`:** во всем проекте отсутствуют `NgModule`; обновление DOM происходит исключительно через Signals (`signal`, `computed`, `effect`, `input`, `output`) и `AsyncPipe`.
-- **Четкое разделение реактивности:**
-  - *Signals* - для синхронного состояния UI, деривации вычисляемых полей и межкомпонентного взаимодействия.
-  - *RxJS* - для асинхронных потоков (`HttpClient`, имитация задержек API, таймеры реального времени, координация запросов в интерсепторе).
-- **Иерархический Dependency Injection:**
-  - Глобальные синглтоны (`providedIn: 'root'`) для бизнес-состояния (`AuthService`, `LotsService`, `FinanceService`, `FavoritesService`).
-  - Локальные провайдеры на уровне компонентов (`providers: [LotTimerService]`) с автоматическим уничтожением таймера вместе с экземпляром карточки лота.
-  - Строго типизированные токены конфигурации (`InjectionToken<ApiConfig>`).
-- **SSR-Safety (`@angular/ssr`):** все обращения к `localStorage`, `window`, `IntersectionObserver` и `requestAnimationFrame` изолированы через `isPlatformBrowser(inject(PLATFORM_ID))` и `afterNextRender`, благодаря чему все 9 маршрутов успешно проходят серверный пререндеринг.
-- **Кастомная дизайн-система:** строгая семантика цветовых токенов в Tailwind CSS (разделение брендового `accent` и статусных токенов `active`, `upcoming`, `finished`, `sold`, `cancelled`), кастомный шрифт знака белорусского рубля (`NBRB`) в `<app-currency>` и русская локализация чисел/дат (`LOCALE_ID: 'ru'`).
+- **Standalone + `OnPush` everywhere:** no `NgModule`s; UI updates are driven by Angular Signals (`signal`, `computed`, `effect`, `input`, `output`) and `AsyncPipe`.
+- **Signals vs RxJS:** Signals handle synchronous UI state and derived values; RxJS handles async HTTP streams, mock latency, timers, and interceptor request queuing.
+- **SSR-safe (`@angular/ssr`):** browser-only APIs (`localStorage`, `window`, `IntersectionObserver`, `requestAnimationFrame`) are guarded with `isPlatformBrowser` and `afterNextRender`.
 
 ---
 
-## Тестовые аккаунты и сценарии проверки (Demo)
+## Demo Accounts
 
-Все демонстрационные учетные записи в mock-слое используют единый пароль и код подтверждения:
-- **Пароль для всех аккаунтов:** `12345678`
-- **Код подтверждения SMS / Email:** `1234`
+All mock accounts share the same credentials:
+- **Password:** `12345678`
+- **SMS / Email code:** `1234`
 
-| Сценарий / Роль | Email для входа | Состояние профиля | Что проверить в интерфейсе |
+| Role / Scenario | Email | Profile State | What to Check |
 | :--- | :--- | :--- | :--- |
-| **Гость** | *Без входа* | Не авторизован | Скрытый VIN-код (`8 из 17` символов), шаг допуска `1 из 4` на странице `/lots/19345` |
-| **Верифицированный участник** | `alex.novik@yandex.by` | KYC `approved` + активный 10% холд на лот `19345` | Полный доступ к быстрым и кастомным ставкам на активном лоте `/lots/19345` |
-| **Участник без депозита** | `no.deposit@yandex.by` | KYC `approved`, нет холда | Открытие модалки заморозки 10% гарантийного депозита (шаг `4 из 4`) и разблокировка торгов |
-| **Требуется паспорт (KYC)** | `no.kyc@yandex.by` | Контакты подтверждены, KYC `none` | Блокировка ставок на шаге `3 из 4` и прохождение анкеты верификации документов РБ |
-| **Документы на проверке** | `novice@mail.ru` | KYC `pending` | Статус ожидания модерации анкеты (`15 - 30 минут`) |
-| **Не подтверждены контакты** | `unverified@mail.ru` | Телефон не подтвержден | Переход в шаг верификации контактов с вводом кода `1234` |
-| **B2B-дилер** | `dealer@autobid.by` | Роль `b2b`, KYC `approved` | Корпоративный профиль участника |
-| **Заблокированный аккаунт** | `blocked@mail.ru` | `isBlocked: true` | Обработка ошибки отказа в доступе при попытке входа |
+| **Guest** | *Not signed in* | Anonymous | Masked VIN (`8 of 17` chars), step `1 of 4` on `/lots/19345` |
+| **Verified bidder** | `alex.novik@yandex.by` | KYC `approved` + 10% hold on lot `19345` | Full access to quick and custom bids on `/lots/19345` |
+| **No deposit** | `no.deposit@yandex.by` | KYC `approved`, no hold | 10% security deposit modal (step `4 of 4`) |
+| **KYC required** | `no.kyc@yandex.by` | Contacts verified, KYC `none` | Blocked at step `3 of 4`, passport/ID verification form |
+| **KYC pending** | `novice@mail.ru` | KYC `pending` | Moderation waiting state (`15 - 30 min`) |
+| **Unverified contacts** | `unverified@mail.ru` | Phone not confirmed | Contact verification flow with code `1234` |
+| **B2B dealer** | `dealer@autobid.by` | Role `b2b`, KYC `approved` | Corporate account profile |
+| **Blocked account** | `blocked@mail.ru` | `isBlocked: true` | Access denied error handling on login |
 
 ---
 
-## Структура монорепозитория
+## Monorepo Structure
 
 ```text
 auction-platform/
-├── frontend/                  # Основное Angular SSR приложение (активная разработка)
+├── frontend/                  # Angular 21 SSR application
 │   └── src/app/
-│       ├── core/              # Доменные модели, сервисы, DI-токены, гарды, JWT-интерсептор, моки
-│       ├── features/          # Ленивые фичи: catalog, auction, about, rules, profile, admin, not-found
-│       ├── layout/            # Каркас приложения (Header с навигацией на PillTabs)
-│       └── shared/            # UI-кит (LotCard, Currency, LotStatusBadge, PillTabs, AuthModal), пайпы, валидаторы
-├── api/                       # Заготовка спецификации контрактов OpenAPI
-├── backend/                   # Заготовка серверного контура на Go
-└── deployments/               # Инфраструктурные конфигурации (Docker Compose)
+│       ├── core/              # Domain models, services, DI tokens, guards, JWT interceptor, mocks
+│       ├── features/          # Lazy features: catalog, auction, about, rules, profile, admin, not-found
+│       ├── layout/            # App shell (Header with PillTabs navigation)
+│       └── shared/            # UI kit (LotCard, Currency, LotStatusBadge, PillTabs, AuthModal)
+├── api/                       # OpenAPI contract specs
+├── backend/                   # Go backend scaffold
+└── deployments/               # Docker Compose infrastructure
 ```
 
-Подробное описание фронтенд-архитектуры и стандартов кодирования приведено в [frontend/README.md](frontend/README.md).
+More frontend details are in [frontend/README.md](frontend/README.md).
 
 ---
 
-## Быстрый старт
+## Local Setup
 
-### Требования
-- **Node.js:** `v18.19+` или `v20+`
-- **npm:** `v9+`
+Requires **Node.js 18.19+ / 20+** and **npm 9+**.
 
-### Запуск в режиме разработки
+### Development server
 ```bash
 cd frontend
 npm install
 npm start
 ```
-Приложение откроется по адресу `http://localhost:4200/`.
+Runs at `http://localhost:4200/`.
 
-### Production-сборка и проверка SSR
+### Production build & SSR preview
 ```bash
 cd frontend
-
-# Сборка браузерного и серверного бандлов + статический пререндер маршрутов
 npm run build
-
-# Запуск собранного Node.js Express SSR-сервера
 npm run serve:ssr:auction-web
 ```
 
 ---
 
-## План дальнейшего развития (Roadmap)
+## Roadmap
 
-- [x] Каркас маршрутизации, ленивая загрузка фич, `withComponentInputBinding()` и функциональные гарды
-- [x] Иерархический DI, локальные сервисы таймеров лотов и декомпозиция карточек каталога
-- [x] Авторизация, многошаговая верификация контактов/KYC и `authInterceptor` с очередью `401` запросов
-- [x] Детальная страница торгов (`/lots/:id`), интерактивная страница «О компании» (`/about`) и регламент с калькулятором холда (`/rules`)
-- [ ] Реактивный поиск и мульти-фильтры каталога (`debounceTime`, `distinctUntilChanged`, `switchMap`, кэширование `shareReplay`)
-- [ ] Живой поток ставок (WebSocket mock), защита кнопки ставки через `exhaustMap` и real-time механика «Анти-снайпер»
-- [ ] Завершение кабинета участника (`/profile`) и реактивной формы создания лота с кастомным `ControlValueAccessor` (`/admin/create`)
-- [ ] Покрытие ключевых пайпов, сервисов и компонентов Unit-тестами (`Jasmine` / `Karma`, `HttpTestingController`)
+- [x] Routing shell, lazy-loaded features, `withComponentInputBinding()`, and functional guards
+- [x] Hierarchical DI, per-card lot timers, and catalog card decomposition
+- [x] Multi-step auth, contact/KYC verification, and `authInterceptor` with `401` request queue
+- [x] Lot page (`/lots/:id`), About page (`/about`), and Rules page with hold calculator (`/rules`)
+- [ ] Reactive catalog search and multi-filters (`debounceTime`, `switchMap`, `shareReplay`)
+- [ ] Live bid stream (WebSocket mock), `exhaustMap` bid protection, and anti-sniping timer
+- [ ] User profile (`/profile`) and lot creation form with custom `ControlValueAccessor` (`/admin/create`)
+- [ ] Unit tests for pipes, services, and components (`Jasmine` / `Karma`)
 
 ---
 
-## Команда проекта
+## Team
 
-| Направление | Разработчик | Зона ответственности |
+| Area | Developer | Responsibilities |
 | :--- | :--- | :--- |
-| **Frontend & UI/UX** | **[@usagi-dead](https://github.com/usagi-dead)** | Архитектура Angular SSR приложения, реактивный стейт (Signals / RxJS), дизайн-система и пользовательские интерфейсы |
-| **Backend & Infrastructure** | **[@shailuishai](https://github.com/shailuishai)** | Серверный контур на Go, проектирование API (OpenAPI), база данных и инфраструктура деплоя |
-
+| **Frontend & UI/UX** | **[@usagi-dead](https://github.com/usagi-dead)** | Angular SSR architecture, Signals/RxJS state, design system, UI |
+| **Backend & Infra** | **[@shailuishai](https://github.com/shailuishai)** | Go backend, OpenAPI design, database, deployment |
